@@ -9,7 +9,7 @@ for option in "$@"; do
     case "$option" in
         --essai) essai=1 ;;
         --sans-auth) sans_auth=1 ;;
-        *) echo "Usage : $0 [--essai] [--sans-auth]" >&2; exit 2 ;;
+        *) echo "Usage : test-vierge.sh [--essai] [--sans-auth]" >&2; exit 2 ;;
     esac
 done
 
@@ -20,68 +20,144 @@ if (( ! sans_auth )) && [[ "$racine/" == "$depot/"* ]]; then
     exit 1
 fi
 
+# La source peut être relative au répertoire depuis lequel le script est lancé.
+if (( ! sans_auth )); then
+    source_auth=$(realpath -e -- "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.credentials.json" 2>/dev/null) || {
+        echo "Fichier de session Claude introuvable." >&2
+        exit 1
+    }
+fi
+
 bac=''
 brouillon=''
 nettoyer() {
-    local code=$?
+    trap '' HUP INT TERM
+    local code=$1
     if [[ -n "$bac" ]]; then
-        # TMPDIR confine aussi les claude-eval-* de cette exécution au bac.
-        # Seuls les dossiers doivent être inscriptibles pour effacer leur contenu.
+        if [[ -d "$bac/config" ]]; then
+            chmod u+rwx -- "$bac" "$bac/config" && rm -f -- "$bac/config/.credentials.json" || code=1
+        fi
+        # Les dossiers de claude-eval peuvent être en lecture seule.
         find "$bac" -type d -exec chmod u+rwx -- {} \; || code=1
         rm -rf -- "$bac" || code=1
     fi
     if [[ -n "$brouillon" ]]; then rm -f -- "$brouillon" || code=1; fi
     exit "$code"
 }
-trap nettoyer EXIT
+trap 'nettoyer "$?"' EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
-mkdir -p -- "$racine"
-bac=$(mktemp -d -- "$racine/greenskill-vierge-$(date +%Y%m%d-%H%M%S)-XXXXXXXX")
-config_source=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
-export CLAUDE_CONFIG_DIR="$bac/config" TMPDIR="$bac/tmp"
-mkdir -- "$CLAUDE_CONFIG_DIR" "$TMPDIR" "$bac/projet"
+mkdir -p -- "$racine" 2>/dev/null && bac=$(mktemp -d -- "$racine/greenskill-vierge-$(date +%Y%m%d-%H%M%S)-XXXXXXXX" 2>/dev/null) || {
+    echo "Création du bac impossible." >&2
+    exit 1
+}
+
+# Les diagnostics bruts restent dans le bac. Seul le script écrit sur le terminal.
+exec 3>&2 2>"$bac/diagnostics"
+etape="préparation du bac"
+trap 'printf "Échec de l’étape « %s » (code %s).\n" "$etape" "$?" >&3' ERR
+config="$bac/config"
+mkdir -- "$config" "$bac/tmp" "$bac/projet" "$bac/utilisateur"
 cd -- "$bac/projet"
 if (( sans_auth )); then
     echo "Projet et configuration Claude Code vierges créés. Authentification, installation et évaluation sautées."
     exit 0
 fi
-install -m 600 -- "$config_source/.credentials.json" "$CLAUDE_CONFIG_DIR/.credentials.json"
+etape="lecture de la session Claude"
+# umask 077 crée directement le fichier en 0600. Les autres trousseaux restent à la source.
+jq -e '.claudeAiOauth
+    | select((.accessToken | type == "string" and length > 0)
+             and (.refreshToken | type == "string" and length > 0)
+             and (.expiresAt | type == "number") and (.scopes | type == "array"))
+    | {claudeAiOauth: {accessToken, refreshToken, expiresAt, scopes}}' \
+    "$source_auth" > "$config/.credentials.json"
+
+isoler() {
+    env -i PATH="$PATH" HOME="$bac/utilisateur" TMPDIR="$bac/tmp" CLAUDE_CONFIG_DIR="$config" \
+        GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_CEILING_DIRECTORIES="$bac" \
+        GIT_ALLOW_PROTOCOL=https GIT_TERMINAL_PROMPT=0 "$@" 3>&- </dev/null
+}
 
 cible=greenskill@greenskill
-transcription="$bac/installation.txt"
+transcription="$bac/commandes"
 noter_commande() {
     printf '$' >> "$transcription"
     printf ' %q' "$@" >> "$transcription"
     printf '\n' >> "$transcription"
 }
-installer() {
+# Les seules lignes publiables sont construites avec les arguments fixes et le code.
+lancer() {
+    local sortie=$1 code=0
+    shift
     noter_commande "$@"
-    "$@" </dev/null >> "$transcription" 2>&1 || {
-        cat "$transcription" >&2
-        return 1
-    }
+    isoler "$@" > "$sortie" || code=$?
+    printf 'Code de sortie : %d\n' "$code" >> "$transcription"
+    return "$code"
 }
-version=$(claude --version)
-installer claude plugin marketplace add Tibxla/greenskill
-installer claude plugin install "$cible"
-installer claude plugin list
+etape="version de Claude Code"
+lancer "$bac/version" claude --version
+etape="ajout de la marketplace"
+lancer "$bac/marketplace" claude plugin marketplace add Tibxla/greenskill --json
+# La dernière ligne est le résultat JSON, même si Claude a affiché sa progression.
+tail -n 1 "$bac/marketplace" | jq -e '
+    .command == "marketplace-add" and .outcome == "ok" and .marketplace == "greenskill"' > /dev/null
+printf 'Marketplace ajoutée : greenskill\n' >> "$transcription"
+etape="installation du plugin"
+lancer "$bac/installation" claude plugin install "$cible" --json
+tail -n 1 "$bac/installation" | jq -e --arg cible "$cible" '
+    .command == "install" and .outcome == "ok" and .pluginId == $cible and .scope == "user"' > /dev/null
+printf 'Plugin installé : %s | Portée : user\n' "$cible" >> "$transcription"
+etape="liste des plugins"
+lancer "$bac/liste.json" claude plugin list --json
+version_plugin=$(jq -er --arg cible "$cible" '
+    map(select(.id == $cible)) | select(length == 1) | .[0]
+    | select(.scope == "user" and .enabled == true) | .version
+    | select(type == "string" and test("\\A[0-9]+([.][0-9]+){2}\\z"))' "$bac/liste.json")
+printf 'Plugin : %s | Version : %s | Portée : user | Activé : oui\n' \
+    "$cible" "$version_plugin" >> "$transcription"
 
-# Pour une source relative, le plugin provient du checkout de la marketplace.
-registre="$CLAUDE_CONFIG_DIR/plugins/installed_plugins.json"
+etape="vérification du cache installé"
+registre="$config/plugins/installed_plugins.json"
 entree=$(jq -ec --arg cible "$cible" '.plugins[$cible] | select(length == 1) | .[0]' "$registre")
-chemin=$(jq -er '.installPath' <<< "$entree")
+chemin=$(realpath -e -- "$(jq -er '.installPath' <<< "$entree")")
+[[ -d "$chemin" && "$chemin" == "$config/plugins/cache/"* ]]
+
+etape="vérification de la révision sur GitHub"
 revision=$(jq -r '.gitCommitSha // empty' <<< "$entree")
 if [[ -z "$revision" ]]; then
-    catalogue="$CLAUDE_CONFIG_DIR/plugins/marketplaces/greenskill"
-    revision=$(git --git-dir="$catalogue/.git" rev-parse HEAD)
+    revision=$(isoler git --git-dir="$config/plugins/marketplaces/greenskill/.git" rev-parse HEAD)
 fi
-distant=$(git ls-remote --exit-code https://github.com/Tibxla/greenskill.git refs/heads/main)
-if [[ "$revision" != "${distant%%$'\t'*}" ]]; then
-    echo "La révision installée diffère de la branche main sur GitHub." >&2
-    exit 1
-fi
+distant=$(isoler git ls-remote --exit-code https://github.com/Tibxla/greenskill.git refs/heads/main)
+[[ "$revision" =~ ^[0-9a-f]{40}$ && "$distant" == "$revision"$'\trefs/heads/main' ]]
+
+# La marketplace peut être installée depuis une archive sans dossier .git.
+# Lire l’arbre GitHub au SHA vérifié donne aussi une référence indépendante du cache.
+etape="lecture de l’arbre GitHub"
+isoler curl -qfsS "https://api.github.com/repos/Tibxla/greenskill/git/trees/$revision?recursive=1" > "$bac/arbre.json"
+etape="vérification des cas installés"
+python3 -I - "$bac" "$chemin" <<'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+bac, plugin = map(Path, sys.argv[1:])
+arbre = json.loads((bac / "arbre.json").read_text())
+if arbre["truncated"] is not False:
+    sys.exit(1)
+prefixe = "plugins/greenskill/evals/"
+attendus = {e["path"][len(prefixe):] for e in arbre["tree"]
+            if e["type"] == "blob" and e["path"].startswith(prefixe) and e["path"].endswith("/prompt.md")}
+if not attendus or any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*/prompt\.md", p) for p in attendus):
+    sys.exit(1)
+evals = plugin / "evals"
+installes = {p.relative_to(evals).as_posix() for p in evals.rglob("prompt.md")
+             if p.is_file() and p.resolve().is_relative_to(plugin)}
+if installes != attendus:
+    sys.exit(1)
+(bac / "cas.json").write_text(json.dumps(sorted(p.split("/")[0] for p in attendus)))
+PY
 
 commande=(claude plugin eval "$cible" --ablation with-without --runs 1 --threshold 1
           --scaffold --allow-tools Edit Write --no-publish --trust-plugin -j 4
@@ -93,34 +169,36 @@ if (( essai )); then
     commande+=(--case "$cas")
     destination="$depot/data/tmp/test-vierge-essai.md"
 fi
-noter_commande "${commande[@]}"
+etape="évaluation du plugin"
 code_eval=0
-"${commande[@]}" </dev/null || code_eval=$?
+lancer "$bac/evaluation" "${commande[@]}" || code_eval=$?
 # Le code 1 peut signaler un diagnostic sous le seuil. Garder les scores complets.
 if (( code_eval > 1 )) || [[ ! -s "$bac/comparaison.json" ]]; then
-    echo "Évaluation interrompue ou rapport absent (code $code_eval)." >&2
+    echo "Évaluation interrompue ou rapport absent (code $code_eval)." >&3
     exit 1
 fi
 
+etape="validation du rapport d’évaluation"
 mkdir -p -- "$(dirname -- "$destination")"
 brouillon=$(mktemp -- "$destination.XXXXXXXX")
-python3 - "$bac" "$version" "$revision" "$chemin" "$cas" "$code_eval" > "$brouillon" <<'PY'
+python3 -I - "$bac" "$revision" "$cas" "$code_eval" > "$brouillon" <<'PY'
 import json
-import os
 import re
 import sys
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-racine, version, revision, plugin, filtre, code = sys.argv[1:]
+racine, revision, filtre, code = sys.argv[1:]
 bac = Path(racine)
+version = (bac / "version").read_text().strip()
+if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){2} \(Claude Code\)", version):
+    sys.exit("Version de Claude Code illisible.")
 rapport = json.loads((bac / "comparaison.json").read_text())
 if rapport["schemaVersion"] != 1 or rapport.get("partial"):
     sys.exit("Rapport partiel ou format d’évaluation inconnu.")
 
-# Le nom de chaque cas GreenSkill est celui du dossier qui contient prompt.md.
-attendus = {p.parent.name for p in (Path(plugin) / "evals").rglob("prompt.md")}
+attendus = set(json.loads((bac / "cas.json").read_text()))
 if filtre:
     attendus &= {filtre}
 cas = rapport["cases"]
@@ -141,23 +219,18 @@ for c in cas:
         sys.exit(f"Verdict de déclenchement absent ou ambigu pour {c['name']}.")
     lignes.append((c["name"], avec["score"], sans["score"], controles[0]))
 
-def anonymiser(texte):
-    texte = texte.replace(racine, "<bac-à-sable>").replace(os.environ["HOME"], "~")
-    texte = re.sub(r"/home" r"/[^/\s]+", "~", texte)
-    return re.sub(r"[\w.+%-]+@[\w.-]+\.[A-Za-z]{2,}", "<adresse>", texte)
-
 print("# Essai d’installation vierge" if filtre else "# Test d’installation vierge")
 print()
 print("Test du plugin de `Tibxla/greenskill` le",
       datetime.now(ZoneInfo("Europe/Paris")).strftime("%d/%m/%Y à %H:%M:%S %Z (Europe/Paris)."))
 print()
-print(f"- Claude Code : {anonymiser(version)}")
+print(f"- Claude Code : {version}")
 print(f"- Commit installé, vérifié sur `origin/main` : `{revision}`")
 print(f"- Code de sortie de l’évaluation : {code}")
 print()
 print("## Commandes depuis le projet vierge et sortie de l’installation\n")
 print("```console")
-print(anonymiser((bac / "installation.txt").read_text()).rstrip())
+print((bac / "commandes").read_text().rstrip())
 print("```\n")
 print("## Résultats\n")
 print("Chaque bras effectue un essai. Un score de 1 compte comme réussite.")
