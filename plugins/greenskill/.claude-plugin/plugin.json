@@ -1,0 +1,7 @@
+{
+  "name": "greenskill",
+  "description": "Détecte et corrige les structures de code qui surconsomment (CPU, mémoire, E/S, réseau), avec gains mesurés.",
+  "version": "0.1.0",
+  "author": { "name": "Tibxla" },
+  "license": "MIT"
+}

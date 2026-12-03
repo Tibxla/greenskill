@@ -1,0 +1,14 @@
+{
+  "name": "greenskill",
+  "owner": {
+    "name": "Tibxla"
+  },
+  "plugins": [
+    {
+      "name": "greenskill",
+      "source": "./plugins/greenskill",
+      "description": "Détecte et corrige les structures de code qui surconsomment (CPU, mémoire, E/S, réseau), avec gains mesurés."
+    }
+  ],
+  "description": "Skills d'éco-conception du code pour Claude Code (défi GreenSkill, Nuit de l'Info 2026)."
+}
