@@ -60,9 +60,9 @@ peut figurer à part avec l’étiquette « hors catalogue, non prouvée » et s
 
 Pour une analyse seule, y compris `/greenskill-analyser` sans demande de
 modification, terminer au diagnostic. Pour « réduis la consommation de … » ou
-« rends ce code plus sobre », enchaîner **analyse, correction, puis mesure**.
+« rends ce code plus sobre », confier les corrections et leur mesure au correcteur.
 
 1. Transmettre à `greenskill:greenskill-corriger` les constats de statut `prouvée`,
    dans l’ordre du tableau. Si aucun n’est admissible, terminer au diagnostic.
-2. Pour chaque correction conservée après tests, passer son avant/après à
-   `greenskill:greenskill-mesurer` et joindre son verdict au constat correspondant.
+2. Ajouter au tableau la décision et le verdict de mesure retournés par le
+   correcteur pour chaque constat traité. Lui seul appelle le mesureur pour chaque paire.

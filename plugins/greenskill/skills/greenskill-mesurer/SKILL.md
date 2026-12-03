@@ -9,8 +9,8 @@ description: >-
 
 # Mesurer le gain d’une correction
 
-Pour « réduis la consommation de … », intervenir après l’analyse et la
-correction vérifiée. Mesurer chaque correction conservée sur sa propre paire.
+Pour « réduis la consommation de … », mesurer la paire transmise par le
+correcteur après les tests et lui retourner le verdict pour ce constat.
 En invocation directe, partir des deux versions fournies et de la ressource visée.
 
 ## Préparer deux programmes comparables
@@ -49,8 +49,10 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/greenskill-mesurer/scripts/mesurer.py" \
 Les deux chemins sont obligatoires. Les options sont `--ressource`
 (`cpu`, `memoire`, `es`, `reseau`), `--repetitions N` et `--json`.
 Choisir la ressource du constat ou celle demandée. Utiliser la sortie JSON pour
-reprendre les valeurs du banc. En cas d’échec, indiquer la commande et la cause
-observée (sorties divergentes, compilation, outil indisponible…) et rendre
+reprendre les valeurs du banc. Si les sorties divergent, retourner « sorties
+divergentes » avec la commande, l’entrée et le diagnostic du banc pour permettre
+le rejeu sur les versions exactes. Une métrique manquante se traite ci-dessous.
+Pour tout autre échec, indiquer la commande et la cause observée et rendre
 « gain non établi » sans produire de chiffres de substitution.
 
 ## Interpréter le résultat
@@ -68,7 +70,15 @@ Les deux mesures sont les moyennes des exécutions alternées après chauffe.
 
 Rendre une ligne par paire avec l’emplacement ou l’identifiant du constat,
 la charge, la ressource, les moyennes avant et après avec leur unité, le gain
-en %, le nombre de répétitions, l’écart type et le verdict.
+en % lorsqu’il est défini, le nombre de répétitions, l’écart type et le verdict.
+
+- Si la métrique manque avant ou après (valeur `null`, par exemple en l’absence
+  de `strace` pour les E/S), rendre « mesure indisponible » avec le diagnostic du banc.
+- Si les deux mesures sont disponibles et que `mesure_avant` vaut zéro, rendre
+  les deux valeurs absolues avec leur unité et « gain relatif indéfini ».
+
+Lorsque les deux mesures sont disponibles et la référence strictement positive,
+interpréter le verdict du banc.
 
 - `prouve: true` signifie « gain prouvé sur cette charge ». Il faut au moins
   cinq répétitions, un gain strictement positif et une différence de moyennes

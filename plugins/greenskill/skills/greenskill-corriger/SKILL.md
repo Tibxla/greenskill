@@ -10,7 +10,7 @@ description: >-
 # Corriger un constat à la fois
 
 Dans « réduis la consommation de … », cette étape suit l’analyse de
-`greenskill-analyser` et fournit à `greenskill-mesurer` les corrections conservées.
+`greenskill-analyser`. Traiter chaque constat jusqu’au verdict de mesure ou à son écartement.
 
 ## Choisir le prochain constat
 
@@ -53,18 +53,29 @@ de code de cette étape, en préservant les corrections précédentes et les
 changements de l’utilisateur. Rejouer la vérification sur l’état restauré
 et signaler le premier écart ainsi que le résultat après annulation.
 
-Si les vérifications passent, garder la version « après » et les entrées
-correspondantes avant de passer au constat suivant. Reprendre le protocole
-avant/après pour chaque correction, même si deux constats touchent le même fichier.
+## Mesurer avant de passer au constat suivant
+
+Si les vérifications passent, garder la version exacte « après ». Appeler
+`greenskill:greenskill-mesurer` avec la paire avant/après de cette seule
+correction, la ressource et l’entrée représentative. Attendre son verdict.
+
+Si le banc signale des sorties différentes, rejouer la même entrée sur les deux
+versions exactes du code cible et comparer leurs résultats observables.
+
+- Si l’écart vient du code cible, annuler cette seule correction, rejouer les
+  tests et la vérification sur l’état restauré, consigner le résultat et arrêter la série.
+- Si l’écart vient du programme de mesure, corriger ce programme et rappeler
+  le mesureur sur la même paire et la même entrée avant de poursuivre.
+- Si le rejeu ne permet pas de vérifier le comportement, appliquer la procédure
+  d’annulation et d’arrêt prévue pour une vérification impossible.
+
+Consigner le verdict de la paire avant de passer au constat suivant, même si
+deux constats touchent le même fichier.
 
 ## Rendre le résultat
 
 Une ligne par constat traité ou écarté, en conservant son identifiant et son statut.
 
-| Fichier:ligne | id | Statut de la règle | Décision | Tests avant / après |
-|---|---|---|---|---|
-| <emplacement du constat> | <id> | <statut> | <conservée, annulée ou écartée et motif> | <commande et résultats, ou sans objet> |
-
-Pour une demande de réduction, transmettre à `greenskill-mesurer` chaque paire
-conservée avec sa ressource et son entrée représentative. Rattacher le gain
-mesuré ou le motif d’absence de preuve à la ligne du constat.
+| Fichier:ligne | id | Statut de la règle | Décision | Tests avant / après | Verdict de mesure |
+|---|---|---|---|---|---|
+| <emplacement du constat> | <id> | <statut> | <conservée, annulée ou écartée et motif> | <commande et résultats, ou sans objet> | <gain mesuré ou motif d’absence de preuve> |
