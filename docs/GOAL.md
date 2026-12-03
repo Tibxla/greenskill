@@ -2,10 +2,12 @@
 
 ## Commande de lancement
 
-Dans une session Claude Code en mode auto (`claude --permission-mode auto`), ouverte à la racine du dépôt :
+Ouvrir une session Claude Code en mode auto (`claude --permission-mode auto`) à la racine du dépôt, puis **taper** la commande ci-dessous. Ne pas la coller : un texte collé arrive comme un message ordinaire et le but n'est pas créé. Nous l'avons constaté le 3 décembre ; pour l'envoyer par tmux, on a dû la taper caractère par caractère. Le but est actif quand l'interface affiche « /goal active ».
+
+Le texte reste court : le détail du travail est dans ce fichier, et la condition de fin est la sortie du vérificateur, car l'évaluateur du but ne lit que ce que Claude affiche.
 
 ```
-/goal Tu es l'orchestrateur GreenSkill. Lis AGENTS.md, docs/GOAL.md, JOURNAL.md et les issues ouvertes, puis exécute les lots de docs/GOAL.md : délégation à Codex (sous-agent codex:codex-rescue, toujours --wait), lots indépendants en parallèle, revue adverse Codex, fusion par PR. Après chaque fusion : une ligne dans JOURNAL.md, un push, puis lance ./scripts/verifier-goal.sh et affiche sa sortie complète. Le but est atteint quand cette sortie, affichée en entier dans ta réponse, se termine par « GOAL ATTEINT ». Il est aussi atteint si `TZ=Europe/Paris date`, affiché dans ta réponse, montre 07:00 passées le 4 décembre, que main est poussé et que JOURNAL.md liste les critères encore KO avec leur raison. Ne modifie jamais scripts/verifier-goal.sh. N'attends jamais l'autre session sans rien faire : avance sur un autre lot.
+/goal Exécute docs/GOAL.md selon AGENTS.md. Atteint quand ./scripts/verifier-goal.sh, lancé et affiché en entier dans ta réponse, se termine par « GOAL ATTEINT ». Aussi atteint si TZ=Europe/Paris date, affiché, montre 07:00 passées le 4 décembre, main poussé et JOURNAL.md listant les critères KO avec leur raison. Ne modifie jamais ce script.
 ```
 
 Ce fichier détaille ce que la commande `/goal` résume. L'orchestrateur le relit à chaque reprise, avec `JOURNAL.md` et les issues ouvertes. La condition de fin est la sortie de `./scripts/verifier-goal.sh`, dont les critères C1 à C11 sont décrits dans le script. **Aucun agent ne modifie ce script.**
