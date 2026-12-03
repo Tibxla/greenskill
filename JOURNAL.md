@@ -13,3 +13,4 @@ Une ligne par événement, horodatée en heure de Paris : lot lancé, fusionné 
 | 3/12 17:56 | Claude → Codex Sol | Lancement du lot 7 (trois SKILL.md) en avance, sans attendre les catalogues : chemins et interface fixés par le contrat | En cours |
 | 3/12 18:04 | Claude | PR #1 fusionnée : lot 7, trois SKILL.md (68, 81 et 92 lignes), après revue adverse Codex (3 constats corrigés ; 2 écartés : catalogue et banc viennent d'autres lots, `/greenskill-analyser` court documenté) | C2 attendu OK |
 | 3/12 18:04 | Claude → Codex Sol | Lancement du lot 8 (rédaction des evals) dès la fusion des skills ; lancement des evals par Claude après la preuve | En cours |
+| 3/12 18:07 | Claude | PR #2 fusionnée : lot 1, `docs/sources.md` (GreenIT, RGESN, 25 fiches creedengo), après revue adverse (3 précisions apportées) | Sources en place |
