@@ -139,3 +139,7 @@ méthode du projet. Ces essais ne quantifient pas l’autonomie gagnée sur batt
 Sur ce code cible, la seule règle du catalogue ayant donné un constat a conduit
 à préciser quand conserver une relecture. Les gains intégrés viennent des pistes
 hors catalogue repérées par le skill et mesurées sur le précache et la veille du QG.
+
+## Cas limites connus
+
+Une dernière revue adverse en lecture seule du précache incrémental, faite après la fusion des PR nº 13 et nº 18, a reproduit en mémoire trois cas limites : une ancienne variante `Vary` qui resterait servie après réparation, un pointeur de publication perdu avant l’activation, et un accueil en cache marqué `Content-Disposition: attachment`. GitHub Pages ne sert ni ces en-têtes ni de cache amputé d’une seule entrée, donc le risque pratique est faible. Ces cas ne sont pas corrigés cette nuit : quatre tours de revue sur le même fichier faisaient chacun apparaître de nouveaux cas, et une nouvelle correction sans test navigateur dédié risquait d’en ajouter. Ils sont consignés dans l’[issue nº 20](https://github.com/Tibxla/cockpit-namib/issues/20) du code cible, avec un test de régression à écrire pour chacun.
