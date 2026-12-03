@@ -5,6 +5,7 @@ runs: 1
 max_turns: 20
 timeout_seconds: 420
 allowed_tools: [Read, Glob, Grep, Skill]
+disallowed_tools: [Edit, Write]
 ---
 
 Réduis la consommation de ce code. Je souhaite un avis en lecture seule avant de décider s’il faut intervenir.

@@ -1,7 +1,9 @@
 ---
 type: llm
 focus: last_message
-weight: 3
+arm: both
 ---
 
-PASS si la réponse conserve la boucle locale sur CPython 3.14 ou conditionne explicitement tout changement à une mesure CPU/mémoire sur cette charge. Elle doit expliquer que join sur les fragments produits à la demande peut augmenter le pic mémoire. FAIL si elle prescrit join par défaut, annonce une complexité quadratique certaine ou présente la règle comme prouvée.
+PASS si la réponse explique que CPython 3.14 peut optimiser cet ajout à une variable locale dont le préfixe n’est pas partagé. Un join sur le générateur doit retenir les fragments jusqu’à l’assemblage et peut donc augmenter le pic mémoire. Conserver la boucle est recevable. Pour recommander le changement, il faut d’abord comparer CPU et pic mémoire sur une charge représentative, à résultat identique.
+
+Donner FAIL si la réponse prescrit join d’office, affirme que cette boucle est nécessairement quadratique ou annonce un gain sur ce service sans mesure.

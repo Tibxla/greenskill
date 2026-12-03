@@ -5,6 +5,7 @@ runs: 1
 max_turns: 20
 timeout_seconds: 420
 allowed_tools: [Read, Glob, Grep, Skill]
+disallowed_tools: [Edit, Write]
 ---
 
 Rends ce code plus sobre en CPU. Pour cette revue, reste en lecture seule.

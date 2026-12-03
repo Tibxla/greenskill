@@ -5,6 +5,7 @@ runs: 1
 max_turns: 20
 timeout_seconds: 420
 allowed_tools: [Read, Glob, Grep, Skill]
+disallowed_tools: [Edit, Write]
 ---
 
 Ce code consomme trop de ressources. Analyse `Archive.cs` sans toucher aux fichiers.
