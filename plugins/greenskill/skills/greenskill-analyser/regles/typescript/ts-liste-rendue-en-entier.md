@@ -1,0 +1,47 @@
+---
+id: ts-liste-rendue-en-entier
+langage: typescript
+ressource: cpu
+statut: non-prouvée
+sources:
+  - https://github.com/cnumr/best-practices/blob/main/src/content/fiches/fr/RWEB_0057-reduire-les-acces-au-dom-via-javascript.mdx
+  - https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.map
+---
+
+# Régénérer le fragment HTML de la ligne modifiée
+
+## Reconnaître
+
+Une mise à jour localisée appelle `rows.map(render)` sur la totalité de la liste.
+Chercher si le code possède déjà les fragments HTML et connaît la ligne changée.
+Vérifier que le rendu d’une ligne dépend uniquement des champs de cette ligne.
+
+## Pourquoi ça coûte
+
+Chaque modification refait les conversions et la construction des chaînes
+pour les lignes intactes. Le cas Node calcule l’empreinte du HTML final et
+mesure le CPU de sa construction. Le rendu graphique du navigateur relève
+d’une mesure distincte.
+
+## Corriger
+
+Garder les fragments dans l’ordre d’affichage et remplacer celui qui a changé.
+En présence d’un DOM persistant, on peut de même conserver une référence au
+nœud par identifiant stable. Garder les mêmes règles d’échappement du texte.
+
+```ts
+// Avant
+rows[index].value++
+fragments = rows.map(render)
+
+// Après
+rows[index].value++
+fragments[index] = render(rows[index])
+```
+
+## Quand ne pas corriger
+
+Un tri, une insertion ou un changement de langue peut affecter d’autres lignes.
+Un classement ou un sous-total dépend aussi de ses voisins. Dans ces situations,
+établir la liste des fragments invalidés. Si le consommateur demande toute la
+chaîne à chaque mise à jour, inclure le coût de son assemblage dans la mesure.
