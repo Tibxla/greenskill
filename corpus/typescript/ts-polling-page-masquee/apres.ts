@@ -1,19 +1,45 @@
 type Item = { id: number, valeur: number }
 
-async function refresh(visible: boolean, id: number) {
+let visible = true
+let lastDisplayed = -1
+const displayed: number[] = []
+
+async function startRead(revision: number): Promise<Item | undefined> {
   if (!visible) return
-  const response = await fetch(`${process.env.BANC_URL}/item/${id}`)
+  const response = await fetch(`${process.env.BANC_URL}/item/${revision}`)
   if (!response.ok) throw new Error(`Réponse HTTP ${response.status}`)
-  const item: Item = await response.json()
-  return item
+  return response.json()
 }
 
-// Chaque pas représente une échéance de la minuterie ou le retour au premier plan.
-let checksum = 0
-for (let tick = 0; tick < 1440; tick++) {
-  const visible = tick % 4 === 0
-  const displayed = await refresh(visible, tick % 71)
-  if (displayed) checksum = (Math.imul(checksum, 31) + displayed.valeur) >>> 0
+// Le scénario choisit quand la vue traite chaque réponse HTTP.
+async function deliver(pending: Promise<Item | undefined>) {
+  const item = await pending
+  if (visible && item && item.id > lastDisplayed) {
+    displayed.push(item.valeur)
+    lastDisplayed = item.id
+  }
 }
-console.log(checksum)
+
+for (let cycle = 0; cycle < 120; cycle++) {
+  const base = cycle * 8
+  const leaving = startRead(base)
+  visible = false
+  await deliver(leaving)
+  for (let tick = 1; tick <= 4; tick++) {
+    await deliver(startRead(base + tick))
+  }
+
+  // La révision reste la même entre la dernière échéance masquée et le retour.
+  const background = startRead(base + 5)
+  visible = true
+  const resumed = startRead(base + 5)
+  await deliver(background)
+  await deliver(resumed)
+
+  const older = startRead(base + 6)
+  const newer = startRead(base + 7)
+  await deliver(newer)
+  await deliver(older)
+}
+console.log(displayed.join(","))
 export {}

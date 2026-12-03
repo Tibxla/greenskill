@@ -19,13 +19,15 @@ Vérifier que le rendu d’une ligne dépend uniquement des champs de cette lign
 ## Pourquoi ça coûte
 
 Chaque modification refait les conversions et la construction des chaînes
-pour les lignes intactes. Le cas Node calcule l’empreinte du HTML final et
-mesure le CPU de sa construction. Le rendu graphique du navigateur relève
-d’une mesure distincte.
+pour les lignes intactes. Le cas Node lit la ligne dans l’ancien et le nouvel
+instantané après chaque modification, puis vérifie la page finale. Le temps CPU
+mesuré couvre la construction et la lecture du HTML.
 
 ## Corriger
 
-Garder les fragments dans l’ordre d’affichage et remplacer celui qui a changé.
+Si la vue publie le tableau, copier les références aux chaînes intactes et
+publier le nouveau tableau. Les consommateurs peuvent ainsi conserver
+l’instantané précédent ou détecter la mise à jour par identité.
 En présence d’un DOM persistant, on peut de même conserver une référence au
 nœud par identifiant stable. Garder les mêmes règles d’échappement du texte.
 
@@ -36,8 +38,13 @@ fragments = rows.map(render)
 
 // Après
 rows[index].value++
-fragments[index] = render(rows[index])
+const next = fragments.slice()
+next[index] = render(rows[index])
+fragments = next
 ```
+
+Si le tableau reste privé et qu’aucun lecteur ne conserve sa référence, on
+peut y remplacer directement le fragment modifié.
 
 ## Quand ne pas corriger
 

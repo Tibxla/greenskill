@@ -20,29 +20,40 @@ s’en sert et une lecture fraîche suffit dès le retour au premier plan.
 
 Le navigateur peut espacer les échéances en arrière-plan. Chaque échéance qui
 se déclenche peut néanmoins atteindre le serveur puis faire décoder une réponse
-aussitôt abandonnée. Le cas Node rejoue une suite déterministe de changements
-de visibilité et d’échéances, en comptant les requêtes réellement reçues.
+aussitôt abandonnée. Une requête partie en arrière-plan peut aussi aboutir
+après le retour à l’écran et fournir la prochaine valeur affichée.
 
 ## Corriger
 
-Tester la visibilité avant de charger. Au retour au premier plan, déclencher
-une actualisation sans attendre une période entière. L’exemple montre le corps
-d’une échéance. Le gestionnaire de retour peut appeler le même chargeur.
+Tester la visibilité au départ et à la réception. Réutiliser la vérification
+de version de la vue si elle écarte déjà les réponses périmées. Ici, les
+échéances appellent `refresh` et la reprise déclenche une lecture immédiate.
 
 ```ts
 // Avant
-const item = await load(id)
-if (!document.hidden) display(item)
+async function refresh() {
+  const item = await loadCurrent()
+  if (!document.hidden) displayIfNewer(item)
+}
 
 // Après
-if (document.hidden) return
-const item = await load(id)
-if (!document.hidden) display(item)
+async function refresh() {
+  if (document.hidden) return
+  const item = await loadCurrent()
+  if (!document.hidden) displayIfNewer(item)
+}
+document.addEventListener("visibilitychange", refresh)
 ```
+
+Retirer l’écouteur au démontage de la vue. Dans le cas piégé, une lecture
+masquée aboutit au retour et la lecture de reprise obtient la même révision.
+Deux lectures visibles sont ensuite livrées en ordre inverse. Comparer toute
+la suite des valeurs affichées et compter la requête de reprise.
 
 ## Quand ne pas corriger
 
 Préserver les synchronisations, notifications ou renouvellements nécessaires
 même en arrière-plan. Une lecture « depuis le dernier curseur » doit rattraper
-les changements. Si un retour et une échéance peuvent se chevaucher, coordonner
-les lectures et empêcher une ancienne réponse d’écraser la plus récente.
+les changements. Si chaque valeur intermédiaire doit être affichée, une
+lecture fraîche au retour peut en sauter une. Vérifier aussi le délai de reprise
+toléré et l’ordre attendu quand un retour et une échéance se chevauchent.
