@@ -13,7 +13,8 @@ sources:
 ## Reconnaître
 
 Une `ArrayList<Integer>` accumule un nombre connu de mesures issues d’un calcul de type `int`.
-Après remplissage, le code relit les valeurs par indice pour les additionner ou les comparer.
+Après remplissage, chaque lecture sert à un calcul ou à une comparaison numérique,
+par exemple `readings.get(i) > seuil` avec un seuil de type `int`.
 Chercher les usages de `null`, les ajouts tardifs et les méthodes qui exposent la liste à un appelant.
 
 ## Pourquoi ça coûte
@@ -44,6 +45,10 @@ Remplir tous les indices lus. Le zéro initial d’un tableau pourrait masquer u
 ## Quand ne pas corriger
 
 Conserver la représentation si `null` distingue une absence de la valeur zéro, ou si le contrat
-public exige une liste modifiable dont la taille évolue. Si toutes les valeurs sont déjà partagées,
-le gain mémoire peut être plus faible. Un accumulateur `Integer` local relève d’un autre cas :
+public exige une liste modifiable dont la taille évolue. La conserver aussi si le code observe
+l’identité des objets. Entre deux références `Integer`, `==` et `!=` comparent leur identité.
+Dans un `int[]`, deux éléments de même valeur sont toujours égaux.
+
+Si toutes les valeurs sont déjà partagées, le gain mémoire peut être plus faible.
+Un accumulateur `Integer` local relève d’un autre cas :
 le JIT peut éliminer certains objets temporaires. Mesurer le pic RSS sur les valeurs réellement retenues.

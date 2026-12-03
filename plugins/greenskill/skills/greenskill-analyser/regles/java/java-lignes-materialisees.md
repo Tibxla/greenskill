@@ -47,6 +47,13 @@ Conserver le jeu de caractères et l’ordre de lecture. Une ligne vide doit enc
 ## Quand ne pas corriger
 
 Un tri global ou un accès aléatoire peut exiger la conservation des valeurs.
+
+Examiner tout `break` ou `return` anticipé, même dans une recherche sans effet de bord.
+Après une première correspondance, le reste du fichier peut contenir une séquence mal encodée.
+Si le contrat exige une lecture intégrale comme avec `readAllLines`, mémoriser le résultat,
+cesser d’évaluer le prédicat et poursuivre les appels à `readLine()` jusqu’à la fin.
+Renvoyer le résultat après la fermeture du lecteur et laisser remonter les erreurs de lecture.
+
 Si le traitement publie des résultats au fil de l’eau, une erreur de lecture tardive peut laisser
 des effets partiels là où `readAllLines` aurait échoué avant la première publication.
 Le compteur local du cas piégé est affiché après la fermeture du lecteur.
