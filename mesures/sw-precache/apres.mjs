@@ -1,9 +1,6 @@
-import { download, fingerprint, report, update } from './scenario.mjs'
+import assert from 'node:assert/strict'
+import { install } from './scenario.mjs'
 
-const { previous, integrity } = update()
-const entries = await Promise.all([...integrity].map(async ([path, hash]) => {
-  const cached = previous.get(path)
-  if (cached && fingerprint(cached) === hash) return [path, cached]
-  return [path, await download(path, hash)]
-}))
-report(new Map(entries), integrity)
+const revision = process.env.SW_PRECACHE_REVISION ?? '521d572'
+assert.ok(['54072b1', '521d572'].includes(revision), 'Révision de précache inconnue')
+await install(revision)

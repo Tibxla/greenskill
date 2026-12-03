@@ -27,18 +27,27 @@ Le banc exécute la mission TypeScript de Cockpit Namib avec son chargeur mété
 
 Si le navigateur reste en ligne pendant la panne du service, les deux versions tentent une requête par minute après un échec. Dans le scénario témoin, le service revient à 150 min 05 s, sans événement de reconnexion. L’orage est signalé à la minute 151, soit 55 secondes plus tard, et le banc compte **125 requêtes dans chaque version**. Inversement, si le navigateur continue à se déclarer hors ligne alors que le service est revenu, la variante consulte uniquement le cache tant que ce signal persiste. [Résultat du scénario témoin](./resultat-silencieux.json)
 
-Le compteur représente les tentatives de l’application. Sur un appareil déconnecté, le navigateur peut rejeter un appel avant toute transmission radio. La mesure ne chiffre ni les octets mobiles ni l’énergie. Les métriques secondaires incluent le démarrage des programmes et, pour le tag, l’extraction des sources.
+Le compteur représente les tentatives de l’application. Sur un appareil déconnecté, le navigateur peut rejeter un appel avant toute transmission radio. La mesure ne chiffre ni les octets mobiles ni l’énergie. Les métriques secondaires des JSON de référence incluent le démarrage des programmes et, pour le tag, l’extraction des sources. La procédure ci-dessous prépare les deux versions avant la chauffe.
+
+Le rejeu avec le module publié, sur cinq répétitions alternées après chauffe, retrouve 124 → 4 et 125 → 125 tentatives. Dans chaque scénario, les sorties des deux versions sont identiques octet par octet.
 
 ## Reproduire la mesure
 
-Depuis la racine de GreenSkill, placer dans `data/tmp/cockpit/` le clone de Cockpit Namib avec les sources locales de la variante minimale abandonnée et le tag disponible. Le programme avant extrait les sources du tag (commit `7d1677b`) dans un dossier temporaire. Le programme après importe les sources du clone. Un clone du seul tag ne contient pas la variante nécessaire à cette comparaison. Les deux programmes utilisent le même scénario, avec Git, tar, Python 3 et Node 24.
+Depuis la racine de GreenSkill, utiliser Bash, Python 3, Node 24 et un clone complet du [dépôt public Cockpit Namib](https://github.com/Tibxla/cockpit-namib). Extraire le même tag dans deux dossiers dédiés, puis remplacer le seul module d’exécution modifié dans la variante. La copie publiée de [mission.ts](./sources/mission.ts) correspond au blob Git `08fa622f2a9d50d64349715f977423266cb44fac` de la mesure abandonnée.
 
-```sh
+```bash
+set -eo pipefail
+cockpit=${COCKPIT:-data/tmp/cockpit}
+for destination in data/tmp/meteo-7d1677b data/tmp/meteo-variante; do
+  mkdir -p "$destination"
+  git -C "$cockpit" archive 7d1677b src package.json | tar -x -C "$destination"
+done
+cp mesures/relance-meteo/sources/mission.ts data/tmp/meteo-variante/src/ui/mission.ts
 python3 plugins/greenskill/skills/greenskill-mesurer/scripts/mesurer.py \
   mesures/relance-meteo/avant.mjs mesures/relance-meteo/apres.mjs \
-  --ressource reseau --repetitions 7 --json > mesures/relance-meteo/resultat.json
+  --ressource reseau --repetitions 7 --json
 
 SCENARIO_METEO=silencieux python3 plugins/greenskill/skills/greenskill-mesurer/scripts/mesurer.py \
   mesures/relance-meteo/avant.mjs mesures/relance-meteo/apres.mjs \
-  --ressource reseau --repetitions 7 --json > mesures/relance-meteo/resultat-silencieux.json
+  --ressource reseau --repetitions 7 --json
 ```

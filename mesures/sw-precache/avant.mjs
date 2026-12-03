@@ -1,6 +1,3 @@
-import { download, report, update } from './scenario.mjs'
+import { install } from './scenario.mjs'
 
-const { integrity } = update()
-const entries = await Promise.all([...integrity].map(async ([path, hash]) =>
-  [path, await download(path, hash)]))
-report(new Map(entries), integrity)
+await install('7d1677b')

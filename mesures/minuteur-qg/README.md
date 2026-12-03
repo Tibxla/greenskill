@@ -1,6 +1,6 @@
 # Une heure de veille au QG
 
-Le banc appelle le vrai minuteur de `creerServiceQG`. L’entrée `avant.mjs` charge les modules TypeScript de Cockpit Namib au tag `v1-sans-greenskill` (`7d1677b`). L’entrée `apres.mjs` charge ceux du clone corrigé. Les deux utilisent `scenario.mjs`. Node 24 exécute directement le TypeScript. Un crochet de résolution reconnaît les imports sans extension et les fichiers `index.ts` comme le fait Vite.
+Le banc appelle le vrai minuteur de `creerServiceQG`. L’entrée `avant.mjs` charge les modules TypeScript de Cockpit Namib au tag `v1-sans-greenskill` (`7d1677b`). L’entrée `apres.mjs` charge ceux du commit `5c67999` de la PR nº 19. Les deux utilisent `scenario.mjs`. Node 24 exécute directement le TypeScript. Un crochet de résolution reconnaît les imports sans extension et les fichiers `index.ts` comme le fait Vite.
 
 ## Scénario
 
@@ -14,11 +14,14 @@ Pendant l’heure suivante, l’horloge avance de cinq secondes à chacun des 72
 
 ## Reproduire
 
-Depuis la racine de GreenSkill, placer le clone de Cockpit Namib avec la correction dans `data/tmp/cockpit/`. En extraire les sources du tag pour le premier programme. Le second lit directement le clone.
+Depuis la racine de GreenSkill, utiliser Bash, Python 3, Node 24 et un clone complet du [dépôt public Cockpit Namib](https://github.com/Tibxla/cockpit-namib). La variable `COCKPIT` peut désigner ce clone. Les deux extractions se font avant la chauffe, quelle que soit la branche courante du clone.
 
-```sh
-mkdir -p data/tmp/minuteur-qg-v1
-git -C data/tmp/cockpit archive v1-sans-greenskill src package.json | tar -x -C data/tmp/minuteur-qg-v1
+```bash
+set -eo pipefail
+cockpit=${COCKPIT:-data/tmp/cockpit}
+mkdir -p data/tmp/minuteur-qg-v1 data/tmp/minuteur-qg-5c67999
+git -C "$cockpit" archive 7d1677b src package.json | tar -x -C data/tmp/minuteur-qg-v1
+git -C "$cockpit" archive 5c67999 src package.json | tar -x -C data/tmp/minuteur-qg-5c67999
 python3 plugins/greenskill/skills/greenskill-mesurer/scripts/mesurer.py \
   mesures/minuteur-qg/avant.mjs mesures/minuteur-qg/apres.mjs \
   --ressource cpu --repetitions 7 --json
@@ -32,7 +35,7 @@ Après une chauffe de chaque version, le banc GreenSkill a alterné le tag et la
 |---:|---:|---:|---:|
 | 1 151,5 ms | 409,0 ms | 742,5 ms (64,5 %) | 12,7 ms |
 
-Le gain dépasse l’écart type maximal. Le banc le classe comme prouvé. Les valeurs non arrondies figurent dans [resultat.json](resultat.json).
+Le gain dépasse l’écart type maximal. Le banc le classe comme prouvé. Le rejeu sur les deux révisions épinglées, avec cinq répétitions après chauffe, donne 1 148,3 → 410,0 ms (64,3 %, écart type maximal de 11,5 ms). [Résultat initial sur sept répétitions](resultat.json)
 
 Un comptage séparé des appels à `JSON.parse` sur la sauvegarde donne 721 décodages au tag et 61 avec la correction. Le premier a lieu à l’ouverture. Sur les 720 passages suivants, seules les 60 écritures portent un nouveau texte.
 

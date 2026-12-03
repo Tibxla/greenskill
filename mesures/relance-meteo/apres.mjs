@@ -1,3 +1,3 @@
-import { cockpit, jouerMission } from './scenario.mjs'
+import { jouerMission } from './scenario.mjs'
 
-await jouerMission(cockpit)
+await jouerMission(new URL('../../data/tmp/meteo-variante/', import.meta.url))

@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { registerHooks } from 'node:module'
-import { fileURLToPath, pathToFileURL } from 'node:url'
-import { join } from 'node:path'
-
-export const cockpit = fileURLToPath(new URL('../../data/tmp/cockpit/', import.meta.url))
 
 // Vite résout les imports « ./module » et « ./dossier » du cockpit sans extension.
 registerHooks({
@@ -22,7 +18,7 @@ registerHooks({
 export async function jouerMission(dossier) {
   const serveur = new URL(process.env.BANC_URL)
   assert.equal(serveur.hostname, '127.0.0.1')
-  const charger = nom => import(pathToFileURL(join(dossier, 'src/ui', nom + '.ts')))
+  const charger = nom => import(new URL('src/ui/' + nom + '.ts', dossier))
   const debut = Date.UTC(2026, 11, 3, 12)
   const minute = 60_000
   const scenario = process.env.SCENARIO_METEO ?? 'reference'

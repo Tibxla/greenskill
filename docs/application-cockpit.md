@@ -26,8 +26,9 @@ Le seul constat du catalogue concernait la liaison, avec un impact estimé faibl
 
 Pour chaque piste retenue, l’équipe a défini le résultat que le code cible devait
 préserver, par exemple le contenu du cache publié ou l’heure d’une alerte.
-Le banc d’essai a comparé le tag et la correction sur le même scénario après
-une chauffe, sur sept répétitions. La revue adverse a cherché les situations
+Les mesures initiales ont comparé le tag et la correction sur sept répétitions
+après chauffe. La reproduction publiée du précache exécute les workers du tag
+et des deux PR sur cinq répétitions alternées. La revue adverse a cherché les situations
 absentes de ce scénario, notamment une écriture concurrente ou une reconnexion
 entre deux battements. Les corrections retenues ont fait l’objet de PR avec leur
 gain mesuré. Les résultats et les commandes figurent dans les [dossiers de mesure](../mesures/).
@@ -54,8 +55,10 @@ stratégies produisent le même cache final. [Mesure du précache](../mesures/sw
 Après la PR nº 13, le relecteur de l’autre équipe a signalé qu’une réinstallation
 de la même version pouvait supprimer le cache actif en cas d’échec. La PR nº 18
 prépare les réparations multiples dans un cache distinct et ne publie sa référence
-qu’une fois le cache complet. Si la publication échoue, l’explorateur peut rouvrir
-la version précédente hors ligne. [Signalement nº 16](https://github.com/Tibxla/cockpit-namib/issues/16)
+qu’une fois le cache complet. Si la publication échoue, la référence et le contenu du cache actif
+restent ceux d’avant la tentative. Dans le test de quota, il contient seulement
+`index.html`. La réouverture hors ligne exige que toutes les ressources de
+l’écran demandé soient déjà présentes. [Signalement nº 16](https://github.com/Tibxla/cockpit-namib/issues/16)
 
 ### Minuteur de veille au QG
 
@@ -72,8 +75,10 @@ les deux versions. [Mesure du minuteur](../mesures/minuteur-qg/README.md)
 
 Les vérifications des PR nº 13, nº 18 et nº 19 ont réussi avec respectivement
 343, 349 et 358 tests Vitest, le contrôle TypeScript, la construction de production
-et les 23 parcours Playwright. Après chaque fusion, le déploiement Pages a réussi
-et le vérificateur de Cockpit Namib a rendu « GOAL ATTEINT ».
+et les 23 parcours Playwright. Les déploiements Pages ont réussi. À la fusion de
+la nº 13, le critère C6 restait ouvert. La PR nº 14 a livré le README du jury et
+neuf captures à 19 h 49. Le premier « GOAL ATTEINT » consigné date de 19 h 52.
+[Journal de passation](../JOURNAL.md) · [Capture et README du jury, PR nº 14](https://github.com/Tibxla/cockpit-namib/pull/14)
 
 ## Faux positifs écartés au tag
 
