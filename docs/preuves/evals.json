@@ -1,0 +1,85 @@
+{
+  "cas_total": 12,
+  "declenche": 12,
+  "reussis_avec": 11,
+  "reussis_sans": 10,
+  "commande": "claude plugin eval ./plugins/greenskill --ablation with-without --runs 1 --threshold 1 --scaffold --allow-tools Edit Write --no-publish --trust-plugin -j 4",
+  "date": "2026-12-03 19:01 CET",
+  "version_claude_code": "2.1.335",
+  "runs_par_cas": 1,
+  "note": "Un essai par cas et par bras : un écart d’un ou deux cas peut tenir au hasard du modèle. Déclenchement : outil Skill pour la phrase naturelle, consultation du catalogue dans la trace pour /greenskill-analyser. Une première campagne, avant la correction de ce détecteur, donnait 8 déclenchements détectés sur 12, 12 réussites avec le plugin et 10 sans.",
+  "cas": [
+    {
+      "nom": "cs-archive-par-lot",
+      "avec": true,
+      "sans": true,
+      "declenche": true
+    },
+    {
+      "nom": "cs-manifeste",
+      "avec": true,
+      "sans": true,
+      "declenche": true
+    },
+    {
+      "nom": "cs-solde-des-comptes",
+      "avec": true,
+      "sans": true,
+      "declenche": true
+    },
+    {
+      "nom": "java-flux-tamponne",
+      "avec": true,
+      "sans": false,
+      "declenche": true
+    },
+    {
+      "nom": "java-inventaire-texte",
+      "avec": true,
+      "sans": true,
+      "declenche": true
+    },
+    {
+      "nom": "java-validateur-de-lot",
+      "avec": true,
+      "sans": true,
+      "declenche": true
+    },
+    {
+      "nom": "py-controle-des-acces",
+      "avec": true,
+      "sans": true,
+      "declenche": true
+    },
+    {
+      "nom": "py-export-et-suivi",
+      "avec": true,
+      "sans": true,
+      "declenche": true
+    },
+    {
+      "nom": "py-fragments-a-la-demande",
+      "avec": true,
+      "sans": true,
+      "declenche": true
+    },
+    {
+      "nom": "ts-copie-des-codes",
+      "avec": true,
+      "sans": true,
+      "declenche": true
+    },
+    {
+      "nom": "ts-fiches-par-page",
+      "avec": true,
+      "sans": false,
+      "declenche": true
+    },
+    {
+      "nom": "ts-rapport-mensuel",
+      "avec": false,
+      "sans": true,
+      "declenche": true
+    }
+  ]
+}
