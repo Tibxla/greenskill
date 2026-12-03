@@ -1,13 +1,13 @@
 {
   "cas_total": 12,
   "declenche": 12,
-  "reussis_avec": 11,
-  "reussis_sans": 10,
+  "reussis_avec": 12,
+  "reussis_sans": 9,
   "commande": "claude plugin eval ./plugins/greenskill --ablation with-without --runs 1 --threshold 1 --scaffold --allow-tools Edit Write --no-publish --trust-plugin -j 4",
-  "date": "2026-12-03 19:01 CET",
+  "date": "2026-12-03 19:07 CET",
   "version_claude_code": "2.1.335",
   "runs_par_cas": 1,
-  "note": "Un essai par cas et par bras : un écart d’un ou deux cas peut tenir au hasard du modèle. Déclenchement : outil Skill pour la phrase naturelle, consultation du catalogue dans la trace pour /greenskill-analyser. Une première campagne, avant la correction de ce détecteur, donnait 8 déclenchements détectés sur 12, 12 réussites avec le plugin et 10 sans.",
+  "note": "Un essai par cas et par bras : un écart d’un ou deux cas peut tenir au hasard du modèle. Trois campagnes complètes ont été lancées ce soir ; avec et sans plugin : 12 contre 10, 11 contre 10, puis 12 contre 9 (celle-ci). Déclenchement : appel de l’outil Skill pour la phrase naturelle ; pour /greenskill-analyser, qui injecte le skill sans appeler l’outil, indice indirect : lecture (Read) d’une fiche du catalogue de l’analyseur dans la trace. Témoins vérifiés : 0 lecture dans les traces sans plugin, et une simple mention du chemin ne suffit pas.",
   "cas": [
     {
       "nom": "cs-archive-par-lot",
@@ -36,7 +36,7 @@
     {
       "nom": "java-inventaire-texte",
       "avec": true,
-      "sans": true,
+      "sans": false,
       "declenche": true
     },
     {
@@ -77,7 +77,7 @@
     },
     {
       "nom": "ts-rapport-mensuel",
-      "avec": false,
+      "avec": true,
       "sans": true,
       "declenche": true
     }
