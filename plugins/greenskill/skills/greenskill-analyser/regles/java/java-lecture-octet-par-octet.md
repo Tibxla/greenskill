@@ -2,7 +2,7 @@
 id: java-lecture-octet-par-octet
 langage: java
 ressource: es
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/FileInputStream.html
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/BufferedInputStream.html

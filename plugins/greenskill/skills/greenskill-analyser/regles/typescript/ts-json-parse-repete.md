@@ -2,7 +2,7 @@
 id: ts-json-parse-repete
 langage: typescript
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://tc39.es/ecma262/multipage/structured-data.html#sec-json.parse
   - https://github.com/cnumr/best-practices/blob/main/src/content/fiches/fr/RWEB_0016-mettre-en-cache-les-donnees-calculees-souvent-utilisees.mdx

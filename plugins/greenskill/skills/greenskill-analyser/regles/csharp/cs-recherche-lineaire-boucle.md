@@ -2,7 +2,7 @@
 id: cs-recherche-lineaire-boucle
 langage: csharp
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://learn.microsoft.com/en-us/visualstudio/profiling/perf-insights-contains
   - https://learn.microsoft.com/dotnet/api/System.Collections.Generic.HashSet-1.Contains

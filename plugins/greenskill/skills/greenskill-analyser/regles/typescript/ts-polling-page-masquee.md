@@ -2,7 +2,7 @@
 id: ts-polling-page-masquee
 langage: typescript
 ressource: reseau
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://github.com/green-code-initiative/creedengo-rules-specifications/blob/main/src/main/rules/GCI536/javascript/GCI536.asciidoc
   - https://html.spec.whatwg.org/multipage/interaction.html#page-visibility

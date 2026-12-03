@@ -2,7 +2,7 @@
 id: py-calcul-pur-repete
 langage: python
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://docs.python.org/3.14/library/functools.html#functools.cache
 ---

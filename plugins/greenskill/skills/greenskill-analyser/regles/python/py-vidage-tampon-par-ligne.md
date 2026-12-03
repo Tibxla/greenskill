@@ -2,7 +2,7 @@
 id: py-vidage-tampon-par-ligne
 langage: python
 ressource: es
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://docs.python.org/3.14/library/io.html#io.IOBase.flush
   - https://docs.python.org/3.14/library/io.html#io.BufferedWriter

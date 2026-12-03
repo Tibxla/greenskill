@@ -2,7 +2,7 @@
 id: py-somme-liste-intermediaire
 langage: python
 ressource: memoire
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://docs.python.org/3.14/howto/functional.html#generator-expressions-and-list-comprehensions
   - https://github.com/green-code-initiative/creedengo-rules-specifications/blob/main/src/main/rules/GCI404/python/GCI404.asciidoc

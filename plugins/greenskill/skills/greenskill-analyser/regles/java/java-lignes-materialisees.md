@@ -2,7 +2,7 @@
 id: java-lignes-materialisees
 langage: java
 ressource: memoire
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Files.html#readAllLines(java.nio.file.Path)
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/BufferedReader.html

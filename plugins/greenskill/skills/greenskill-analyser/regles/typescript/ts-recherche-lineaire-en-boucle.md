@@ -2,7 +2,7 @@
 id: ts-recherche-lineaire-en-boucle
 langage: typescript
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://tc39.es/ecma262/multipage/keyed-collections.html#sec-set-objects
   - https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.includes

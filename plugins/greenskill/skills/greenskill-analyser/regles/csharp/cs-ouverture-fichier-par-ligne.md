@@ -2,7 +2,7 @@
 id: cs-ouverture-fichier-par-ligne
 langage: csharp
 ressource: es
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://learn.microsoft.com/en-us/dotnet/api/system.io.file.appendalltext
   - https://learn.microsoft.com/en-us/dotnet/api/system.io.file.appendtext

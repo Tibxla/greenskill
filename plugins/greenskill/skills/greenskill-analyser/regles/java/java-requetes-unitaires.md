@@ -2,7 +2,7 @@
 id: java-requetes-unitaires
 langage: java
 ressource: reseau
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://rweb.greenit.fr/fr/fiches/RWEB_0047-limiter-le-nombre-de-requetes-http
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.net.http/java/net/http/HttpClient.html
