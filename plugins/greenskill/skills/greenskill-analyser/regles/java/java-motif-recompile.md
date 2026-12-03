@@ -2,7 +2,7 @@
 id: java-motif-recompile
 langage: java
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://github.com/green-code-initiative/creedengo-rules-specifications/blob/main/src/main/rules/GCI77/java/GCI77.asciidoc
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/Pattern.html

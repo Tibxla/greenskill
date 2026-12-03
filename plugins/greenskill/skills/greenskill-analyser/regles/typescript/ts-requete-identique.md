@@ -2,7 +2,7 @@
 id: ts-requete-identique
 langage: typescript
 ressource: reseau
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://github.com/cnumr/best-practices/blob/main/src/content/fiches/fr/RWEB_0072-mettre-en-cache-les-reponses-ajax.mdx
   - https://fetch.spec.whatwg.org/

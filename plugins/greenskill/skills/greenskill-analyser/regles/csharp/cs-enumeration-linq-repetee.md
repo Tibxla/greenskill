@@ -2,7 +2,7 @@
 id: cs-enumeration-linq-repetee
 langage: csharp
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca1851
 ---

@@ -2,7 +2,7 @@
 id: ts-ecouteur-apres-demontage
 langage: typescript
 ressource: memoire
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://dom.spec.whatwg.org/#interface-eventtarget
   - https://nodejs.org/docs/latest-v24.x/api/events.html#eventtarget-and-event-api

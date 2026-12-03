@@ -2,7 +2,7 @@
 id: py-relecture-fichier-invariant
 langage: python
 ressource: es
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.read_text
 ---

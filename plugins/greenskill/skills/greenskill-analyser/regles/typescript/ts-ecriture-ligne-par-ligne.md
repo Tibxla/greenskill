@@ -2,7 +2,7 @@
 id: ts-ecriture-ligne-par-ligne
 langage: typescript
 ressource: es
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://nodejs.org/docs/latest-v24.x/api/fs.html#fsappendfilesyncpath-data-options
 ---

@@ -2,7 +2,7 @@
 id: ts-regexp-dans-boucle
 langage: typescript
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://tc39.es/ecma262/multipage/text-processing.html#sec-regexp-pattern-flags
   - https://tc39.es/ecma262/multipage/text-processing.html#sec-regexpbuiltinexec

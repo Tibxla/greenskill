@@ -2,7 +2,7 @@
 id: java-appartenance-en-boucle
 langage: java
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashSet.html
