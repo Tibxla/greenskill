@@ -24,8 +24,9 @@ relisent les mêmes nombres. Le coût suivi est le temps CPU du processus.
 
 ## Corriger
 
-Décoder au premier usage de l’instantané, puis transmettre les valeurs aux
-lecteurs. Garder la portée de la valeur décodée limitée à cet instantané.
+Si les appels à `JSON.parse(raw)` portent sur une chaîne déjà capturée, la
+décoder au premier usage suffit. Transmettre les valeurs aux lecteurs sans
+relire le stockage. Garder la portée de la valeur décodée limitée à cet instantané.
 Ici les indices sont valides et la liste contient au moins un élément.
 
 ```ts
@@ -39,18 +40,19 @@ for (const index of indices) show(values[index])
 
 ## Quand ne pas corriger
 
-Deux lectures du stockage séparées par une modification donnent deux instantanés.
+Dans un cycle lire-modifier-écrire, conserver la relecture précédant l’écriture
+dès qu’une des conditions suivantes est remplie.
 
-Dans un cycle lire-modifier-écrire, conserver la relecture effectuée juste avant
-l’écriture si plusieurs onglets, processus ou fils d’exécution partagent le
-stockage (`localStorage`, IndexedDB ou fichier). Cette relecture contrôle la
-fraîcheur de la valeur à modifier et peut aussi déterminer si l’écriture a lieu.
-Réutiliser un décodage suppose d’avoir relu la valeur brute avec succès et
-vérifié qu’elle est identique.
+- Une modification depuis la première lecture peut avoir changé la valeur à mettre à jour.
+- Le succès ou l’échec de la relecture détermine si le programme écrit ou signale
+  une erreur, même avec un seul rédacteur.
 
-Dans Cockpit Namib (`liaison.ts`), la revue a écarté le constat pour cette
-raison. En supprimant la relecture dans `save`, une émission pouvait écraser
-un accusé qu’un autre onglet venait d’enregistrer.
+Pour réutiliser un décodage entre deux lectures distinctes, comparer les chaînes
+brutes après la réussite des deux lectures. Si elles diffèrent, décoder la nouvelle.
+
+Dans Cockpit Namib (`liaison.ts`), supprimer la relecture dans `save` pouvait
+écraser un accusé enregistré par un autre onglet. Même avec un seul QG, si la
+seconde lecture échoue, `save` appelle `report` et renonce à écrire.
 
 Si les consommateurs modifient l’objet, leur donner le même exemplaire change
 leur comportement. Vérifier aussi les effets d’un éventuel `reviver` et le

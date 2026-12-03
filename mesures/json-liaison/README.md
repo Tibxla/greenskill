@@ -10,7 +10,7 @@
 
 ## Portée de la mesure
 
-Le banc simule 48 sorties indépendantes. Les deux clés contiennent initialement les mêmes 64 bilans. Pendant la fermeture du QG, l’explorateur émet 16 bilans et 8 alertes par sortie. À sa réouverture, le QG acquitte les 8 alertes. Le stockage en mémoire répond à chaque lecture et le canal collecte les émissions. Aucun autre onglet n’écrit entre la lecture et la sauvegarde.
+Le banc simule 48 sorties indépendantes. Les deux clés contiennent initialement les mêmes 64 bilans. Pendant la fermeture du QG, l’explorateur émet 16 bilans et 8 alertes par sortie. À sa réouverture, le QG acquitte les 8 alertes. Le stockage en mémoire répond à chaque lecture et le canal collecte les émissions sans les transmettre. La mesure exclut donc la réception par le canal et le recalcul de la vue du QG. Aucun autre onglet n’écrit entre la lecture et la sauvegarde.
 
 Après un passage de chauffe, le banc a mesuré le temps CPU du processus Node 24.22.3 sur sept répétitions par version, démarrage et calcul de l’empreinte compris. [Résultat JSON](./resultat.json)
 
@@ -24,7 +24,7 @@ Les deux versions produisent la même empreinte SHA-256 sur ce scénario. Elle c
 238fac531400a84977a04de45bd95424a5a77566a98fc4f89c5be732d91d4fd6
 ```
 
-La revue a reproduit la baisse sur sept répétitions (576,0 à 461,4 ms, soit 19,9 %). Dans une variante du scénario où le QG reçoit les messages et recalcule sa vue, le gain tombe à 10,7 %. Les 21,02 % caractérisent donc les émissions sur journaux pleins avec le stockage en mémoire.
+La revue a reproduit la baisse sur sept répétitions (576,0 à 461,4 ms, soit 19,9 %).
 
 ## Reproduire la mesure
 
