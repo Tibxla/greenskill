@@ -10,6 +10,12 @@ Langue : français, avec tous les accents, dans le code commenté, les docs, les
 - **Gel des fonctionnalités : 5 h 00.** Après le gel, on ne fait plus que relire, documenter, tester sur une installation vierge et faire les captures.
 - **Rendu visé : 7 h 00.** La Nuit se termine à 8 h 04.
 
+## Plan et condition de fin
+
+- Le plan détaillé est dans `docs/GOAL.md`. La condition de fin est la sortie de `./scripts/verifier-goal.sh`, qu'**aucun agent ne modifie**.
+- Le code cible est `Tibxla/cockpit-namib`, construit en parallèle par une autre session. Le rendez-vous est le tag `v1-sans-greenskill`, au plus tard à 0 h 30. S'il manque à 1 h 00, cette session le pose elle-même sur `origin/main` de `cockpit-namib`. On n'attend jamais l'autre session sans rien faire.
+- Les corrections du code cible passent uniquement par des PR sur des branches `greenskill/<sujet>` de `cockpit-namib`, avec le gain mesuré dans leur description. On ne pousse jamais directement sur son `main`.
+
 ## Organisation
 
 - Claude orchestre : il découpe, rédige les briefs, vérifie et intègre. Il ne code lui-même que ce qui tient en quelques appels.

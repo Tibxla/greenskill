@@ -1,0 +1,3 @@
+# Une règle n'est appliquée que si un gain a été mesuré
+
+Les listes de bonnes pratiques d'éco-conception contiennent des règles fausses selon le langage ou la version. En CPython 3.14, par exemple, `s += x` dans une boucle est optimisé par l'interpréteur, et le remplacer par `"".join` multiplie le pic mémoire par neuf pour un gain de temps négligeable (mesuré le 3 décembre 2026). Une règle du catalogue devient donc `prouvée` seulement si le banc d'essai mesure un gain stable sur son cas piégé. Les autres restent `non-prouvée` : le skill les signale comme des conseils, sans jamais les appliquer d'office. Nous préférons un catalogue plus court, qui ne dégrade jamais le code, à une longue liste recopiée.
