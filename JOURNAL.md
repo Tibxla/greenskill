@@ -22,3 +22,4 @@ Une ligne par événement, horodatée en heure de Paris : lot lancé, fusionné 
 | 3/12 18:33 | Claude | PR #6 fusionnée : lot 2, banc d'essai (cœur dans le plugin, `banc/lancer.sh`, `appliquer-statuts.py`), après revue adverse (7 constats corrigés : preuve par ressource déclarée, délais, proxy, transferts de fichiers, version du runtime) ; tests verts hors bac à sable | Prêt pour l'étape de preuve |
 | 3/12 18:33 | Claude | Étape de preuve lancée : `banc/lancer.sh --repetitions 7` sur les 33 cas, machine sans autre mesure en cours | En cours |
 | 3/12 18:54 | Claude | PR #9 fusionnée : étape de preuve : 33 cas mesurés (7 répétitions), 32 règles prouvées ; `py-concatenation-chaine-boucle` reste non prouvée (CPU +9,8 %, ADR 0003) ; colonne « Compromis » ajoutée au rapport après revue adverse (5 cas) | C4 et C5 attendus OK |
+| 3/12 18:55 | Claude → Codex Sol | Lot 10a lancé (README complet, `docs/methode.md`) ; campagne d'evals avec ablation lancée par Claude | En cours |
