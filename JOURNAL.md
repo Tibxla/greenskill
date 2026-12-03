@@ -18,3 +18,4 @@ Une ligne par événement, horodatée en heure de Paris : lot lancé, fusionné 
 | 3/12 18:13 | Claude | PR #4 fusionnée : lot 6, catalogue C# (6 règles dont StringBuilder), après revue adverse (empreinte sensible à l'ordre, surcharge d'Append, reprise après erreur, source RWEB 0025) | 14 règles sur 2 langages |
 | 3/12 18:16 | Claude | PR #5 fusionnée : lot 3, catalogue TypeScript (13 règles), après revue adverse (hors ligne préservé, rendus intermédiaires, visibilité pendant le polling) | 27 règles sur 3 langages |
 | 3/12 18:19 | Claude | PR #7 fusionnée : lot 5, catalogue Java (6 règles), après revue adverse (mémoire du cas regex bornée, identité des Integer, fichier invalide) | 33 règles sur 4 langages |
+| 3/12 18:20 | Claude | PR #8 fusionnée : lot 8, suite d'evals (12 cas, 4 langages), après revue adverse : vocabulaire du plugin noté seulement en indicateur (with-only), critères de fond notés dans les deux bras | Campagne avec ablation à lancer après la preuve |
