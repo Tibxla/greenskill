@@ -13,9 +13,14 @@ def item(number):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
+    def parse_request(self):
+        if not super().parse_request():
+            return False
         with self.server.lock:
             self.server.requests += 1
+        return True
+
+    def do_GET(self):
         url = urlsplit(self.path)
         one = re.fullmatch(r"/item/(-?[0-9]+)", url.path)
         query = parse_qs(url.query, keep_blank_values=True)

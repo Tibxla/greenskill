@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "plugins/greenskill/skills/greenskill-mesurer/scripts"))
-from mesurer import LANGUAGES, UNITS, is_proven, measure
+from mesurer import DEFAULT_TIMEOUT, LANGUAGES, UNITS, is_proven, isolate_network, measure
 
 PREFIXES = {"typescript": "ts", "python": "py", "java": "java", "csharp": "cs"}
 WATTS_PER_CORE = 65 / 8
@@ -27,12 +27,17 @@ def program(folder, stem, language):
     return matches[0]
 
 
-def run_cases(corpus, language, case_id, repetitions):
+def run_cases(corpus, language, case_id, repetitions, timeout):
+    if not corpus.is_dir():
+        raise ValueError(f"Dossier du corpus absent : {corpus}")
     languages = [language] if language else PREFIXES
     results = []
     for lang in languages:
         base = corpus / lang
-        folders = [base / case_id] if case_id else sorted(p for p in base.glob("*") if p.is_dir())
+        if case_id:
+            folders = [base / case_id]
+        else:
+            folders = sorted(p for p in base.iterdir() if p.is_dir()) if base.exists() else []
         for folder in folders:
             data = json.loads((folder / "cas.json").read_text())
             if (data["id"] != folder.name or data["langage"] != lang or data["ressource"] not in UNITS
@@ -40,9 +45,7 @@ def run_cases(corpus, language, case_id, repetitions):
                 raise ValueError(f"{folder} : cas.json incompatible avec le contrat.")
             print(f"Mesure de {folder.name}…", file=sys.stderr, flush=True)
             results.append(measure(program(folder, "avant", lang), program(folder, "apres", lang),
-                                   data["ressource"], repetitions, folder.name))
-    if not results:
-        raise ValueError(f"Aucun cas piégé trouvé dans {corpus}.")
+                                   data["ressource"], repetitions, folder.name, timeout))
     return results
 
 
@@ -60,14 +63,14 @@ def markdown(rows):
              f"[Fiche technique AMD Ryzen 7 7700]({AMD})", ""]
     for language, group in groupby(rows, key=lambda row: row["langage"]):
         lines.extend([f"## {language}", "",
-                      "| Cas piégé | Ressource | Unité | Avant | Après | Gain (%) | σ | Répétitions | "
+                      "| Cas piégé | Runtime | Ressource | Unité | Avant | Après | Gain (%) | σ | Répétitions | "
                       "Statut | Énergie estimée avant (J) | Énergie estimée après (J) |",
-                      "|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|"])
+                      "|---|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|"])
         for row in group:
             cpu = row.get("metriques", {}).get("cpu", row if row["ressource"] == "cpu" else {})
             energy = [number(cpu[k] * WATTS_PER_CORE / 1000) if cpu.get(k) is not None else "—"
                       for k in ("mesure_avant", "mesure_apres")]
-            fields = [row["id"], row["ressource"], row["unite"], number(row["mesure_avant"]),
+            fields = [row["id"], row.get("runtime", "inconnu"), row["ressource"], row["unite"], number(row["mesure_avant"]),
                       number(row["mesure_apres"]), number(row["gain_pct"]), number(row["ecart_type"]),
                       str(row["repetitions"]), "prouvée" if is_proven(row) else "non-prouvée", *energy]
             lines.append("| " + " | ".join(fields) + " |")
@@ -75,15 +78,19 @@ def markdown(rows):
     return "\n".join(lines)
 
 
-def publish(new_rows, json_path, report):
+def publish(new_rows, json_path, report, language, case_id):
     json_path.parent.mkdir(parents=True, exist_ok=True)
     report.parent.mkdir(parents=True, exist_ok=True)
     # Sérialise la relecture et les remplacements, même si deux lots finissent ensemble.
     directory_fd = os.open(json_path.parent, os.O_RDONLY)
     try:
         fcntl.flock(directory_fd, fcntl.LOCK_EX)
-        old_rows = json.loads(json_path.read_text()) if json_path.exists() else []
-        indexed = {row["id"]: row for row in (*old_rows, *new_rows)}
+        indexed = {}
+        if language and json_path.exists():
+            for row in json.loads(json_path.read_text()):
+                if row["langage"] != language or (case_id and row["id"] != case_id):
+                    indexed[row["id"]] = row
+        indexed.update((row["id"], row) for row in new_rows)
         rows = sorted(indexed.values(), key=lambda row: (row["langage"], row["id"]))
         contents = [(json_path, json.dumps(rows, indent=2, ensure_ascii=False, allow_nan=False) + "\n"),
                     (report, markdown(rows))]
@@ -110,16 +117,21 @@ def main():
     parser.add_argument("id", nargs="?")
     parser.add_argument("--corpus", type=Path, default=ROOT / "corpus")
     parser.add_argument("--sortie", type=Path, help="dossier recevant resultats.json et resultats.md")
+    parser.add_argument("--hors-ligne", action="store_true", help="isoler le réseau sur la boucle locale")
+    parser.add_argument("--delai", type=float, default=DEFAULT_TIMEOUT, help="secondes par invocation")
     parser.add_argument("--repetitions", type=int, default=5)
     args = parser.parse_args()
     if args.id and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+", args.id):
         parser.error("Identifiant de cas invalide.")
     corpus = args.corpus.resolve()
     dest = args.sortie.resolve() if args.sortie else None
-    os.chdir(ROOT)
     try:
-        rows = run_cases(corpus, args.langage, args.id, args.repetitions)
-        publish(rows, (dest or ROOT / "banc") / "resultats.json", (dest or ROOT / "docs") / "resultats.md")
+        if args.hors_ligne:
+            isolate_network()
+        os.chdir(ROOT)
+        rows = run_cases(corpus, args.langage, args.id, args.repetitions, args.delai)
+        publish(rows, (dest or ROOT / "banc") / "resultats.json", (dest or ROOT / "docs") / "resultats.md",
+                args.langage, args.id)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Erreur du banc : {error}\n")
 
