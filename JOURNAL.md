@@ -15,3 +15,4 @@ Une ligne par événement, horodatée en heure de Paris : lot lancé, fusionné 
 | 3/12 18:04 | Claude → Codex Sol | Lancement du lot 8 (rédaction des evals) dès la fusion des skills ; lancement des evals par Claude après la preuve | En cours |
 | 3/12 18:07 | Claude | PR #2 fusionnée : lot 1, `docs/sources.md` (GreenIT, RGESN, 25 fiches creedengo), après revue adverse (3 précisions apportées) | Sources en place |
 | 3/12 18:11 | Claude | PR #3 fusionnée : lot 4, catalogue Python (8 règles, 8 cas piégés), après revue adverse (5 réserves ajoutées aux fiches) | 8 règles non prouvées en attente du banc |
+| 3/12 18:13 | Claude | PR #4 fusionnée : lot 6, catalogue C# (6 règles dont StringBuilder), après revue adverse (empreinte sensible à l'ordre, surcharge d'Append, reprise après erreur, source RWEB 0025) | 14 règles sur 2 langages |
