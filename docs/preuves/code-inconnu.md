@@ -2,7 +2,7 @@
 
 Que vaut un constat du plugin quand l’équipe n’a choisi ni le code ni la structure à trouver ?
 Nous avons confronté les rapports de GreenSkill 1.0.0 aux sources de trois dépôts publics de la Nuit de l’Info 2026.
-Sur quatre constats du catalogue, un est confirmé, deux sont discutables et un annonce à tort un aller-retour HTTP évitable.
+Sur quatre constats du catalogue, un est confirmé et trois sont discutables, soit 0 % de faux positifs stricts (0/4). Hors catalogue, une des quinze pistes est un faux positif (6,7 %).
 La relecture a aussi trouvé un rendu intégral que le plugin avait manqué.
 
 ## Protocole et périmètre
@@ -17,7 +17,7 @@ claude plugin install greenskill@greenskill
 claude plugin list
 ```
 
-La dernière commande indiquait la version 1.0.0 installée pour l’utilisateur. Depuis la racine de chaque clone, l’appel ci-dessous reproduit la consigne exacte en Bash.
+La dernière commande indiquait la version 1.0.0 installée pour l’utilisateur. Voici l’appel utilisé depuis la racine de chaque clone lors de la campagne publiée.
 La séquence Unicode du `printf` restitue le caractère de ponctuation de la consigne enregistrée.
 
 ```bash
@@ -28,6 +28,9 @@ claude -p "$consigne" --allowedTools "Read Glob Grep Skill" \
 
 Le skill pouvait lire, lister et rechercher avec Read, Glob, Grep et Skill. Bash lui était refusé.
 Il n’a exécuté ni application, ni test, ni mesure. Aucune PR ni issue n’a été ouverte chez ces équipes. [Script du protocole](../../scripts/analyser-code-inconnu.sh)
+
+La vérification des quatre clones, Cockpit Namib compris, a confirmé l’absence de réglages de projet Claude Code, de hooks de projet et de fichier `.mcp.json`. Seul Archive 2046 contenait des skills dans `.claude/skills/`. Les analyses publiées n’ont donc été exposées à aucun hook ni serveur MCP configuré par ces dépôts.
+Pour les campagnes suivantes, le script retire du clone les répertoires `.claude/` et les fichiers `.mcp.json`, `CLAUDE.md` et `AGENTS.md` avant l’analyse, puis passe `--setting-sources user` à `claude -p`.
 
 | Dépôt et sources au commit analysé | Commit | Langage | Périmètre du rapport, lignes physiques approximatives |
 |---|---|---|---|
@@ -46,7 +49,7 @@ La lecture autour des résultats permet par exemple de distinguer deux commandes
 
 - Un **vrai positif** désigne un travail répété dont la correction préserve le résultat dans les conditions précisées.
 - Un **faux positif** annonce un coût que le code contredit ou propose une correction qui rompt le contrat de l’application.
-- Un constat reste **discutable** si la structure existe mais que son enjeu est minime dans l’usage examiné, ou si l’équivalence dépend d’une condition non établie.
+- Un constat reste **discutable** si la structure existe mais que son coût est surestimé ou minime dans l’usage examiné, ou si l’équivalence dépend d’une condition non établie.
 
 ## Archive 2046
 
@@ -58,7 +61,7 @@ Chaque ligne du rapport reçoit un verdict, même quand deux lignes décrivent u
 | Emplacement | Verdict | Vérification |
 |---|---|---|
 | `src/lib/groq.ts:90`, `:92`, `:96`, `:149` | Discutable | La dernière lecture est évitable quand des fiches pertinentes sont déjà disponibles, mais figer toutes les lectures séquentielles peut masquer un ajout concurrent ou prolonger un repli transitoire en mémoire. |
-| `src/app/page.tsx:8`, `src/lib/audit-service.ts:98` | Faux positif | Les deux GET sur la même clé partent ensemble dans le même lot HTTP du client Upstash par défaut. Partager le résultat éviterait une commande Redis et sa réponse, mais le second aller-retour HTTP annoncé n’existe pas ici. |
+| `src/app/page.tsx:8`, `src/lib/audit-service.ts:98` | Discutable | Les deux GET lisent la même clé. Le client Upstash les regroupe en une seule requête HTTP. Partager la lecture éviterait seulement la seconde commande Redis et sa réponse. |
 | `src/lib/museum-service.ts:95` et `:101` | Discutable | Si la recherche donne moins de trois candidats, la visite relit effectivement les fiches et enrichit une copie filtrée, mais réutiliser la première lecture change les fiches disponibles si le stockage s’est rétabli ou a changé entre-temps. |
 
 Le client Redis est créé sans option de regroupement particulière (`src/lib/store.ts:46`), en version 1.41.1 (`package-lock.json:1757`). Upstash regroupe par défaut les commandes concurrentes et expédie séparément les commandes attendues successivement. [Regroupement automatique Upstash](https://upstash.com/docs/redis/sdks/ts/pipelining/auto-pipeline)
@@ -128,7 +131,7 @@ Le rapport ajoute deux observations sans conseiller de correction. Nous les avon
 
 | Emplacement | Verdict | Vérification |
 |---|---|---|
-| `backend/static/app.js:145`, `:282`, `:355` | Discutable | Après une action de workflow ou l’actualisation du détail, les listes et la chronologie sont relues. Limiter la boîte aux non-lues ou à la première page perdrait l’historique et le POST ne fournit pas tout le journal ni les actions en attente (`backend/routes.py:140`). |
+| `backend/static/app.js:145`, `:282`, `:355` | Discutable | Boîte masquée, charger toutes les pages filtrées par `unread=true` suffit au badge exact (`backend/routes.py:204`, `app.js:207`). L’ouverture recharge tout l’historique (`app.js:357`). Remplacer aussi la chronologie du dossier par la seule réponse du POST ferait perdre le journal complet et les actions en attente (`backend/routes.py:140`). |
 | `backend/workflow_engine.py:39`, `:185`, `:188` | Vrai positif | Chaque rappel dû refait la requête SQL des agents IT actifs. Sur le même état transactionnel, la charger au premier rappel conserve les destinataires, sans requête à vide ni changement du manager propre à chaque dossier. |
 | `backend/static/app.js:167`, `:202`, `:210` | Vrai positif | Les deux listes reconstruisent le même formateur de dates par ligne. Le réutiliser pour la langue et le fuseau courants conserve le texte affiché. |
 | `backend/workflow_engine.py:66` à `:94` | Vrai positif | Chaque destinataire déclenche la construction de quatorze messages et deux appels de formatage de date. Sélectionner d’abord l’événement et la langue permet de ne produire que le message enregistré. |
@@ -150,7 +153,7 @@ Ici, le « taux de faux positifs » désigne la part des signalements émis qui 
 
 | Signalements des trois équipes | Vrais positifs | Faux positifs | Discutables | Part de faux positifs |
 |---|---:|---:|---:|---:|
-| Constats du catalogue (3 + 0 + 1) | 1 | 1 | 2 | 1/4 = 25 % |
+| Constats du catalogue (3 + 0 + 1) | 1 | 0 | 3 | 0/4 = 0 % |
 | Pistes hors catalogue présentées comme telles (8 + 3 + 4) | 7 | 1 | 7 | 1/15 = 6,7 % |
 | Hors catalogue en incluant aussi les deux remarques sans action de Toyota | 7 | 1 | 9 | 1/17 = 5,9 % |
 

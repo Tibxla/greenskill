@@ -73,7 +73,7 @@ Après chauffe, le banc a recueilli **7 échantillons par métrique et par versi
 
 [Application au code cible](docs/application-cockpit.md) · [Preuves des évaluations et du test d’installation vierge](docs/preuves/)
 
-Sur trois dépôts d’autres équipes, la relecture a confirmé un des quatre constats du catalogue, identifié un faux positif et classé deux constats comme discutables. [Vérification sur du code inconnu](docs/preuves/code-inconnu.md)
+Sur trois dépôts d’autres équipes, la relecture a confirmé un constat du catalogue et classé les trois autres comme discutables, soit 0 % de faux positifs stricts (0/4). Hors catalogue, une piste sur quinze est un faux positif (6,7 %). [Vérification sur du code inconnu](docs/preuves/code-inconnu.md)
 
 <details>
 <summary>Détail des 33 règles, avec moyennes avant et après, gain et compromis</summary>
