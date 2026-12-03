@@ -5,5 +5,5 @@ Une ligne par événement, horodatée en heure de Paris : lot lancé, fusionné 
 | Heure | Qui | Quoi | Résultat |
 |---|---|---|---|
 | 3/12 17:25 | Claude | Cadrage du défi avec Tibxla (grilling) | Décisions dans `AGENTS.md`, `GLOSSARY.md`, `docs/adr/` |
-| 3/12 17:50 | Claude | Création du dépôt public et de l'ossature du plugin | Ossature en place, skills à écrire |
-| 3/12 18:30 | Claude | Plan de la nuit, vérificateur du goal, ADR 0003 (règle prouvée par mesure) | `docs/GOAL.md`, `scripts/verifier-goal.sh` |
+| 3/12 17:35 | Claude | Création du dépôt public et de l'ossature du plugin | Ossature en place, skills à écrire |
+| 3/12 17:50 | Claude | Plan de la nuit, vérificateur du goal, ADR 0003 (règle prouvée par mesure) | `docs/GOAL.md`, `scripts/verifier-goal.sh` |
