@@ -1,0 +1,1421 @@
+[
+  {
+    "id": "cs-concatenation-chaine-boucle",
+    "langage": "csharp",
+    "runtime": ".NET 10.0.15 (SDK 10.0.404)",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 825.283,
+    "mesure_apres": 393.8614285714285,
+    "ecart_type": 22.344575374498994,
+    "gain_pct": 52.27559169746275,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 825.283,
+        "mesure_apres": 393.8614285714285,
+        "ecart_type": 22.344575374498994,
+        "gain_pct": 52.27559169746275
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 41008.57142857143,
+        "mesure_apres": 41601.71428571428,
+        "ecart_type": 205.10624424568704,
+        "gain_pct": -1.446387514805262
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 11128,
+        "mesure_apres": 988,
+        "ecart_type": 0.0,
+        "gain_pct": 91.1214953271028
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "cs-enumeration-linq-repetee",
+    "langage": "csharp",
+    "runtime": ".NET 10.0.15 (SDK 10.0.404)",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 533.8015714285714,
+    "mesure_apres": 284.4042857142857,
+    "ecart_type": 9.509243062360289,
+    "gain_pct": 46.72097256042975,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 533.8015714285714,
+        "mesure_apres": 284.4042857142857,
+        "ecart_type": 9.509243062360289,
+        "gain_pct": 46.72097256042975
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 31753.714285714286,
+        "mesure_apres": 29381.714285714286,
+        "ecart_type": 185.94418005207396,
+        "gain_pct": 7.469992261872626
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 613,
+        "mesure_apres": 601,
+        "ecart_type": 0.0,
+        "gain_pct": 1.957585644371941
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "cs-materialisation-parcours-unique",
+    "langage": "csharp",
+    "runtime": ".NET 10.0.15 (SDK 10.0.404)",
+    "ressource": "memoire",
+    "unite": "Ko",
+    "mesure_avant": 221424.57142857142,
+    "mesure_apres": 33144,
+    "ecart_type": 129.98461447417537,
+    "gain_pct": 85.03147153626,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 257.77214285714285,
+        "mesure_apres": 422.1847142857143,
+        "ecart_type": 55.51751295076261,
+        "gain_pct": -63.782133168551404
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 221424.57142857142,
+        "mesure_apres": 33144,
+        "ecart_type": 129.98461447417537,
+        "gain_pct": 85.03147153626
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 703,
+        "mesure_apres": 703,
+        "ecart_type": 0.0,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "cs-ouverture-fichier-par-ligne",
+    "langage": "csharp",
+    "runtime": ".NET 10.0.15 (SDK 10.0.404)",
+    "ressource": "es",
+    "unite": "appels",
+    "mesure_avant": 263210,
+    "mesure_apres": 21521.285714285714,
+    "ecart_type": 1.889822365046136,
+    "gain_pct": 91.82353036955826,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 928.074,
+        "mesure_apres": 259.5575714285714,
+        "ecart_type": 9.63686371625718,
+        "gain_pct": 72.03266426722746
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 57257.71428571428,
+        "mesure_apres": 52042.857142857145,
+        "ecart_type": 215.10573258394624,
+        "gain_pct": 9.107693535992647
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 263210,
+        "mesure_apres": 21521.285714285714,
+        "ecart_type": 1.889822365046136,
+        "gain_pct": 91.82353036955826
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "cs-recherche-lineaire-boucle",
+    "langage": "csharp",
+    "runtime": ".NET 10.0.15 (SDK 10.0.404)",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 709.7142857142857,
+    "mesure_apres": 232.62999999999997,
+    "ecart_type": 9.114574555805294,
+    "gain_pct": 67.22202093397746,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 709.7142857142857,
+        "mesure_apres": 232.62999999999997,
+        "ecart_type": 9.114574555805294,
+        "gain_pct": 67.22202093397746
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 35162.28571428572,
+        "mesure_apres": 34855.42857142857,
+        "ecart_type": 369.82054850324107,
+        "gain_pct": 0.8726882698995736
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 706,
+        "mesure_apres": 706,
+        "ecart_type": 0.0,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "cs-requete-http-par-element",
+    "langage": "csharp",
+    "runtime": ".NET 10.0.15 (SDK 10.0.404)",
+    "ressource": "reseau",
+    "unite": "requêtes",
+    "mesure_avant": 4099,
+    "mesure_apres": 820,
+    "ecart_type": 0.0,
+    "gain_pct": 79.99512076116126,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 2197.7404285714288,
+        "mesure_apres": 509.2872857142857,
+        "ecart_type": 84.79409021045667,
+        "gain_pct": 76.82677721657367
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 64829.71428571428,
+        "mesure_apres": 56698.28571428572,
+        "ecart_type": 1333.8862663018056,
+        "gain_pct": 12.542749356556069
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 1052.2857142857142,
+        "mesure_apres": 983.8571428571429,
+        "ecart_type": 1.0690449676496976,
+        "gain_pct": 6.502850936736347
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 4099,
+        "mesure_apres": 820,
+        "ecart_type": 0.0,
+        "gain_pct": 79.99512076116126
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "java-appartenance-en-boucle",
+    "langage": "java",
+    "runtime": "Java 25.0.5.1",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 1886.7414285714285,
+    "mesure_apres": 282.34614285714287,
+    "ecart_type": 66.02591391985712,
+    "gain_pct": 85.03524973896793,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 1886.7414285714285,
+        "mesure_apres": 282.34614285714287,
+        "ecart_type": 66.02591391985712,
+        "gain_pct": 85.03524973896793
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 253163.42857142858,
+        "mesure_apres": 279477.71428571426,
+        "ecart_type": 656.0034843113041,
+        "gain_pct": -10.394189185528928
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 364.57142857142856,
+        "mesure_apres": 364.57142857142856,
+        "ecart_type": 0.7867957924694432,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "java-entiers-emballes",
+    "langage": "java",
+    "runtime": "Java 25.0.5.1",
+    "ressource": "memoire",
+    "unite": "Ko",
+    "mesure_avant": 166448,
+    "mesure_apres": 67884.57142857143,
+    "ecart_type": 299.98603142082976,
+    "gain_pct": 59.21574820450145,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 755.8788571428571,
+        "mesure_apres": 274.515,
+        "ecart_type": 8.923260988375652,
+        "gain_pct": 63.68267250685673
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 166448,
+        "mesure_apres": 67884.57142857143,
+        "ecart_type": 299.98603142082976,
+        "gain_pct": 59.21574820450145
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 362,
+        "mesure_apres": 366.57142857142856,
+        "ecart_type": 0.7867957924694432,
+        "gain_pct": -1.262825572217833
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "java-lecture-octet-par-octet",
+    "langage": "java",
+    "runtime": "Java 25.0.5.1",
+    "ressource": "es",
+    "unite": "appels",
+    "mesure_avant": 34321.28571428572,
+    "mesure_apres": 1557.5714285714287,
+    "ecart_type": 0.7559289460184545,
+    "gain_pct": 95.46179172441926,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 321.31514285714286,
+        "mesure_apres": 308.8115714285714,
+        "ecart_type": 6.649912340990444,
+        "gain_pct": 3.891373222372697
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 51493.71428571428,
+        "mesure_apres": 51314.857142857145,
+        "ecart_type": 431.08987020165085,
+        "gain_pct": 0.3473378165434793
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 34321.28571428572,
+        "mesure_apres": 1557.5714285714287,
+        "ecart_type": 0.7559289460184545,
+        "gain_pct": 95.46179172441926
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "java-lignes-materialisees",
+    "langage": "java",
+    "runtime": "Java 25.0.5.1",
+    "ressource": "memoire",
+    "unite": "Ko",
+    "mesure_avant": 259670.85714285713,
+    "mesure_apres": 168184,
+    "ecart_type": 542.8468169443997,
+    "gain_pct": 35.231853951375804,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 485.4322857142857,
+        "mesure_apres": 361.518,
+        "ecart_type": 7.457434404992238,
+        "gain_pct": 25.526585140902398
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 259670.85714285713,
+        "mesure_apres": 168184,
+        "ecart_type": 542.8468169443997,
+        "gain_pct": 35.231853951375804
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 9228.857142857143,
+        "mesure_apres": 9228.57142857143,
+        "ecart_type": 0.7867957924694432,
+        "gain_pct": 0.0030958793845335467
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "java-motif-recompile",
+    "langage": "java",
+    "runtime": "Java 25.0.5.1",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 842.4574285714285,
+    "mesure_apres": 550.0192857142857,
+    "ecart_type": 133.35367243269198,
+    "gain_pct": 34.71251281539957,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 842.4574285714285,
+        "mesure_apres": 550.0192857142857,
+        "ecart_type": 133.35367243269198,
+        "gain_pct": 34.71251281539957
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 371092.5714285714,
+        "mesure_apres": 153644,
+        "ecart_type": 15476.51079170348,
+        "gain_pct": 58.59685376925587
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 365.42857142857144,
+        "mesure_apres": 365.42857142857144,
+        "ecart_type": 1.2724180205607036,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "java-requetes-unitaires",
+    "langage": "java",
+    "runtime": "Java 25.0.5.1",
+    "ressource": "reseau",
+    "unite": "requêtes",
+    "mesure_avant": 24,
+    "mesure_apres": 1,
+    "ecart_type": 0.0,
+    "gain_pct": 95.83333333333334,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 525.5861428571428,
+        "mesure_apres": 461.5405714285714,
+        "ecart_type": 9.67930745505709,
+        "gain_pct": 12.185551749978183
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 82281.71428571429,
+        "mesure_apres": 80164.57142857143,
+        "ecart_type": 308.77700383162943,
+        "gain_pct": 2.5730417450848275
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 1364.4285714285713,
+        "mesure_apres": 1362.857142857143,
+        "ecart_type": 1.1338934190276817,
+        "gain_pct": 0.115171186263209
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 24,
+        "mesure_apres": 1,
+        "ecart_type": 0.0,
+        "gain_pct": 95.83333333333334
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "py-appartenance-liste-boucle",
+    "langage": "python",
+    "runtime": "CPython 3.14.4",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 864.2672857142857,
+    "mesure_apres": 281.79471428571424,
+    "ecart_type": 7.496338633277048,
+    "gain_pct": 67.39495767761,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 864.2672857142857,
+        "mesure_apres": 281.79471428571424,
+        "ecart_type": 7.496338633277048,
+        "gain_pct": 67.39495767761
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 9637.142857142857,
+        "mesure_apres": 9513.142857142857,
+        "ecart_type": 142.86057138742956,
+        "gain_pct": 1.2866884079454493
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 257,
+        "mesure_apres": 257,
+        "ecart_type": 0.0,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "py-calcul-pur-repete",
+    "langage": "python",
+    "runtime": "CPython 3.14.4",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 919.7045714285714,
+    "mesure_apres": 241.8975714285714,
+    "ecart_type": 53.482790387367174,
+    "gain_pct": 73.69833977743164,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 919.7045714285714,
+        "mesure_apres": 241.8975714285714,
+        "ecart_type": 53.482790387367174,
+        "gain_pct": 73.69833977743164
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 9614.857142857143,
+        "mesure_apres": 13186.857142857143,
+        "ecart_type": 111.20465903223744,
+        "gain_pct": -37.150837988826815
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 257,
+        "mesure_apres": 319,
+        "ecart_type": 0.0,
+        "gain_pct": -24.124513618677042
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "py-concatenation-chaine-boucle",
+    "langage": "python",
+    "runtime": "CPython 3.14.4",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 262.96042857142857,
+    "mesure_apres": 288.70585714285716,
+    "ecart_type": 12.518437547036282,
+    "gain_pct": -9.790609450743004,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 262.96042857142857,
+        "mesure_apres": 288.70585714285716,
+        "ecart_type": 12.518437547036282,
+        "gain_pct": -9.790609450743004
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 53951.42857142857,
+        "mesure_apres": 161236,
+        "ecart_type": 246.52711625218643,
+        "gain_pct": -198.85399565746965
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 305,
+        "mesure_apres": 305,
+        "ecart_type": 0.0,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": false
+  },
+  {
+    "id": "py-lecture-lignes-materialisees",
+    "langage": "python",
+    "runtime": "CPython 3.14.4",
+    "ressource": "memoire",
+    "unite": "Ko",
+    "mesure_avant": 155808.57142857142,
+    "mesure_apres": 12128,
+    "ecart_type": 144.22205101855957,
+    "gain_pct": 92.21608934039939,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 316.69814285714284,
+        "mesure_apres": 250.24685714285712,
+        "ecart_type": 17.548386663057958,
+        "gain_pct": 20.982530909333676
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 155808.57142857142,
+        "mesure_apres": 12128,
+        "ecart_type": 144.22205101855957,
+        "gain_pct": 92.21608934039939
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 906,
+        "mesure_apres": 906,
+        "ecart_type": 0.0,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "py-relecture-fichier-invariant",
+    "langage": "python",
+    "runtime": "CPython 3.14.4",
+    "ressource": "es",
+    "unite": "appels",
+    "mesure_avant": 36526,
+    "mesure_apres": 532,
+    "ecart_type": 0.0,
+    "gain_pct": 98.54350325795323,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 292.9002857142857,
+        "mesure_apres": 249.60685714285714,
+        "ecart_type": 8.025303139208543,
+        "gain_pct": 14.780944465742119
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 11594.285714285714,
+        "mesure_apres": 11629.714285714286,
+        "ecart_type": 119.21648975108866,
+        "gain_pct": -0.30556924593396656
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 36526,
+        "mesure_apres": 532,
+        "ecart_type": 0.0,
+        "gain_pct": 98.54350325795323
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "py-requetes-http-unitaires",
+    "langage": "python",
+    "runtime": "CPython 3.14.4",
+    "ressource": "reseau",
+    "unite": "requêtes",
+    "mesure_avant": 2048,
+    "mesure_apres": 16,
+    "ecart_type": 0.0,
+    "gain_pct": 99.21875,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 608.3861428571429,
+        "mesure_apres": 242.41057142857142,
+        "ecart_type": 171.21377678059727,
+        "gain_pct": 60.15514582726244
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 23472,
+        "mesure_apres": 23458.85714285714,
+        "ecart_type": 159.87852531576235,
+        "gain_pct": 0.05599376765021601
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 1124,
+        "mesure_apres": 1124,
+        "ecart_type": 0.0,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 2048,
+        "mesure_apres": 16,
+        "ecart_type": 0.0,
+        "gain_pct": 99.21875
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "py-somme-liste-intermediaire",
+    "langage": "python",
+    "runtime": "CPython 3.14.4",
+    "ressource": "memoire",
+    "unite": "Ko",
+    "mesure_avant": 270133.71428571426,
+    "mesure_apres": 9461.142857142857,
+    "ecart_type": 243.9750182371333,
+    "gain_pct": 96.49760753404662,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 343.71985714285717,
+        "mesure_apres": 247.10942857142857,
+        "ecart_type": 8.72736291649374,
+        "gain_pct": 28.10731663119343
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 270133.71428571426,
+        "mesure_apres": 9461.142857142857,
+        "ecart_type": 243.9750182371333,
+        "gain_pct": 96.49760753404662
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 257,
+        "mesure_apres": 257,
+        "ecart_type": 0.0,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "py-vidage-tampon-par-ligne",
+    "langage": "python",
+    "runtime": "CPython 3.14.4",
+    "ressource": "es",
+    "unite": "appels",
+    "mesure_avant": 28622,
+    "mesure_apres": 724,
+    "ecart_type": 0.0,
+    "gain_pct": 97.47047725525819,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 276.21957142857144,
+        "mesure_apres": 245.00885714285712,
+        "ecart_type": 5.102003770695434,
+        "gain_pct": 11.299240717917487
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 16688,
+        "mesure_apres": 16754.285714285714,
+        "ecart_type": 110.99206320831276,
+        "gain_pct": -0.397205862210653
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 28622,
+        "mesure_apres": 724,
+        "ecart_type": 0.0,
+        "gain_pct": 97.47047725525819
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-accumulateur-recopie",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 1978.5342857142857,
+    "mesure_apres": 223.68,
+    "ecart_type": 38.0876321514578,
+    "gain_pct": 88.69466141602658,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 1978.5342857142857,
+        "mesure_apres": 223.68,
+        "ecart_type": 38.0876321514578,
+        "gain_pct": 88.69466141602658
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 136945.7142857143,
+        "mesure_apres": 74072.57142857143,
+        "ecart_type": 902.2325748096325,
+        "gain_pct": 45.91099705827126
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 109,
+        "mesure_apres": 108.71428571428571,
+        "ecart_type": 0.4879500364742666,
+        "gain_pct": 0.26212319790302
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-copie-profonde-en-boucle",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 363.0365714285714,
+    "mesure_apres": 239.30142857142854,
+    "ecart_type": 7.64849067588157,
+    "gain_pct": 34.08338239044,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 363.0365714285714,
+        "mesure_apres": 239.30142857142854,
+        "ecart_type": 7.64849067588157,
+        "gain_pct": 34.08338239044
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 74653.14285714286,
+        "mesure_apres": 72703.42857142857,
+        "ecart_type": 132.06924590640213,
+        "gain_pct": 2.6116975268479803
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 108.85714285714286,
+        "mesure_apres": 108.57142857142857,
+        "ecart_type": 0.5345224838248488,
+        "gain_pct": 0.26246719160105547
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-ecouteur-apres-demontage",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "memoire",
+    "unite": "Ko",
+    "mesure_avant": 460240.5714285714,
+    "mesure_apres": 72756,
+    "ecart_type": 557.1786069116438,
+    "gain_pct": 84.19174568331344,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 341.8385714285714,
+        "mesure_apres": 237.21785714285716,
+        "ecart_type": 2.7553620365355016,
+        "gain_pct": 30.605298240188556
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 460240.5714285714,
+        "mesure_apres": 72756,
+        "ecart_type": 557.1786069116438,
+        "gain_pct": 84.19174568331344
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 109,
+        "mesure_apres": 109,
+        "ecart_type": 0.0,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-ecriture-ligne-par-ligne",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "es",
+    "unite": "appels",
+    "mesure_avant": 144130.2857142857,
+    "mesure_apres": 694.4285714285714,
+    "ecart_type": 0.5345224838248488,
+    "gain_pct": 99.51819385635218,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 429.4188571428571,
+        "mesure_apres": 231.86742857142858,
+        "ecart_type": 6.8499459469539214,
+        "gain_pct": 46.00436736426506
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 95069.14285714286,
+        "mesure_apres": 94756.57142857143,
+        "ecart_type": 427.9483724981432,
+        "gain_pct": 0.32878326150590276
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 144130.2857142857,
+        "mesure_apres": 694.4285714285714,
+        "ecart_type": 0.5345224838248488,
+        "gain_pct": 99.51819385635218
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-fichier-entier-en-memoire",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "memoire",
+    "unite": "Ko",
+    "mesure_avant": 266188.5714285714,
+    "mesure_apres": 107047.42857142857,
+    "ecart_type": 382.2978145995855,
+    "gain_pct": 59.78511474142927,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 266.4648571428571,
+        "mesure_apres": 291.7127142857143,
+        "ecart_type": 5.130899879302716,
+        "gain_pct": -9.475117061805005
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 266188.5714285714,
+        "mesure_apres": 107047.42857142857,
+        "ecart_type": 382.2978145995855,
+        "gain_pct": 59.78511474142927
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 322.57142857142856,
+        "mesure_apres": 3393.8571428571427,
+        "ecart_type": 0.5345224838248488,
+        "gain_pct": -952.1257750221436
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-json-parse-repete",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 1147.4080000000001,
+    "mesure_apres": 238.03814285714284,
+    "ecart_type": 13.272026245704406,
+    "gain_pct": 79.25427198894005,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 1147.4080000000001,
+        "mesure_apres": 238.03814285714284,
+        "ecart_type": 13.272026245704406,
+        "gain_pct": 79.25427198894005
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 74172.57142857143,
+        "mesure_apres": 72328.57142857143,
+        "ecart_type": 202.140922083957,
+        "gain_pct": 2.486094205019953
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 108.71428571428571,
+        "mesure_apres": 108.85714285714286,
+        "ecart_type": 0.4879500364742666,
+        "gain_pct": -0.13140604467806455
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-lecture-fichier-repetee",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "es",
+    "unite": "appels",
+    "mesure_avant": 48127.57142857143,
+    "mesure_apres": 131.57142857142858,
+    "ecart_type": 0.5345224838248488,
+    "gain_pct": 99.72661943109533,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 314.7128571428571,
+        "mesure_apres": 241.55785714285713,
+        "ecart_type": 9.317027287509182,
+        "gain_pct": 23.244998842482257
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 76446.28571428571,
+        "mesure_apres": 73385.14285714286,
+        "ecart_type": 157.46080389069772,
+        "gain_pct": 4.004305544135563
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 48127.57142857143,
+        "mesure_apres": 131.57142857142858,
+        "ecart_type": 0.5345224838248488,
+        "gain_pct": 99.72661943109533
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-liste-rendue-en-entier",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 1005.2127142857142,
+    "mesure_apres": 334.66585714285713,
+    "ecart_type": 65.3875976612137,
+    "gain_pct": 66.70696138372418,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 1005.2127142857142,
+        "mesure_apres": 334.66585714285713,
+        "ecart_type": 65.3875976612137,
+        "gain_pct": 66.70696138372418
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 108930.28571428571,
+        "mesure_apres": 85080,
+        "ecart_type": 3383.5255774610796,
+        "gain_pct": 21.894999685250852
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 109,
+        "mesure_apres": 109,
+        "ecart_type": 0.0,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-polling-page-masquee",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "reseau",
+    "unite": "requêtes",
+    "mesure_avant": 960,
+    "mesure_apres": 480,
+    "ecart_type": 0.0,
+    "gain_pct": 50.0,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 666.8822857142857,
+        "mesure_apres": 404.19585714285716,
+        "ecart_type": 14.128660914541618,
+        "gain_pct": 39.39022436172072
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 187402.2857142857,
+        "mesure_apres": 134716,
+        "ecart_type": 3927.906894445001,
+        "gain_pct": 28.1140037932149
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 125.71428571428571,
+        "mesure_apres": 127.42857142857143,
+        "ecart_type": 1.1126972805283737,
+        "gain_pct": -1.3636363636363702
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 960,
+        "mesure_apres": 480,
+        "ecart_type": 0.0,
+        "gain_pct": 50.0
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-recherche-lineaire-en-boucle",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 2252.044857142857,
+    "mesure_apres": 211.29685714285714,
+    "ecart_type": 109.90625196719344,
+    "gain_pct": 90.61755557520613,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 2252.044857142857,
+        "mesure_apres": 211.29685714285714,
+        "ecart_type": 109.90625196719344,
+        "gain_pct": 90.61755557520613
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 70193.14285714286,
+        "mesure_apres": 69962.85714285714,
+        "ecart_type": 161.5873639567036,
+        "gain_pct": 0.32807437437925785
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 108,
+        "mesure_apres": 108.14285714285714,
+        "ecart_type": 0.37796447300922725,
+        "gain_pct": -0.13227513227512852
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-regexp-dans-boucle",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "cpu",
+    "unite": "ms",
+    "mesure_avant": 1079.9752857142857,
+    "mesure_apres": 218.94028571428572,
+    "ecart_type": 40.77299038462557,
+    "gain_pct": 79.72728741014842,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 1079.9752857142857,
+        "mesure_apres": 218.94028571428572,
+        "ecart_type": 40.77299038462557,
+        "gain_pct": 79.72728741014842
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 72803.42857142857,
+        "mesure_apres": 72908.57142857143,
+        "ecart_type": 279.40344613888664,
+        "gain_pct": -0.14442019999059844
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 108.71428571428571,
+        "mesure_apres": 108.71428571428571,
+        "ecart_type": 0.4879500364742666,
+        "gain_pct": 0.0
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 0,
+        "mesure_apres": 0,
+        "ecart_type": 0.0,
+        "gain_pct": null
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-requete-identique",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "reseau",
+    "unite": "requêtes",
+    "mesure_avant": 1152,
+    "mesure_apres": 384,
+    "ecart_type": 0.0,
+    "gain_pct": 66.66666666666666,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 761.1715714285714,
+        "mesure_apres": 373.6777142857143,
+        "ecart_type": 9.046598805760146,
+        "gain_pct": 50.90755772914722
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 195262.85714285713,
+        "mesure_apres": 133025.7142857143,
+        "ecart_type": 6791.817710269012,
+        "gain_pct": 31.873518480582945
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 125.85714285714286,
+        "mesure_apres": 126.71428571428571,
+        "ecart_type": 1.1126972805283737,
+        "gain_pct": -0.6810442678774039
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 1152,
+        "mesure_apres": 384,
+        "ecart_type": 0.0,
+        "gain_pct": 66.66666666666666
+      }
+    },
+    "prouve": true
+  },
+  {
+    "id": "ts-requetes-en-boucle",
+    "langage": "typescript",
+    "runtime": "Node 24.22.3",
+    "ressource": "reseau",
+    "unite": "requêtes",
+    "mesure_avant": 1440,
+    "mesure_apres": 240,
+    "ecart_type": 0.0,
+    "gain_pct": 83.33333333333334,
+    "repetitions": 7,
+    "metriques": {
+      "cpu": {
+        "unite": "ms",
+        "mesure_avant": 883.853,
+        "mesure_apres": 296.9707142857143,
+        "ecart_type": 18.00274121719613,
+        "gain_pct": 66.40044053867393
+      },
+      "memoire": {
+        "unite": "Ko",
+        "mesure_avant": 195896,
+        "mesure_apres": 119338.28571428571,
+        "ecart_type": 6021.292884422746,
+        "gain_pct": 39.08079505743572
+      },
+      "es": {
+        "unite": "appels",
+        "mesure_avant": 125,
+        "mesure_apres": 127.28571428571429,
+        "ecart_type": 0.9511897312113419,
+        "gain_pct": -1.8285714285714336
+      },
+      "reseau": {
+        "unite": "requêtes",
+        "mesure_avant": 1440,
+        "mesure_apres": 240,
+        "ecart_type": 0.0,
+        "gain_pct": 83.33333333333334
+      }
+    },
+    "prouve": true
+  }
+]

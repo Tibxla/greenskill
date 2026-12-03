@@ -2,7 +2,7 @@
 id: ts-requetes-en-boucle
 langage: typescript
 ressource: reseau
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://github.com/cnumr/best-practices/blob/main/src/content/fiches/fr/RWEB_0021-limiter-le-nombre-d-appels-aux-api-http.mdx
   - https://fetch.spec.whatwg.org/

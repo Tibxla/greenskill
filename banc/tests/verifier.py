@@ -74,6 +74,31 @@ def test_suite(work):
     assert "py-lectures" not in (work / "resultats.md").read_text()
 
 
+def test_report_only(work):
+    def metric(before, after, deviation):
+        return {"mesure_avant": before, "mesure_apres": after, "ecart_type": deviation}
+
+    row = {"id": "py-compromis", "langage": "python", "runtime": "CPython 3.14.4",
+           "ressource": "memoire", "unite": "Ko", "repetitions": 7, "gain_pct": 50, **metric(200, 100, 1)}
+    rows = [
+        {**row, "metriques": {"cpu": metric(100, 109.5, 1), "es": metric(100, 1052, 1),
+                              "reseau": metric(0, 3, 0), "memoire": metric(200, 100, 1)}},
+        {**row, "id": "py-seuils", "ressource": "cpu", "unite": "ms", "gain_pct": -50,
+         **metric(100, 150, 1), "metriques": {"cpu": metric(100, 150, 1), "es": metric(100, 105, 0),
+                                              "memoire": metric(100, 110, 10), "reseau": metric(None, None, None)}},
+        {**row, "id": "py-memoire", "ressource": "es", "unite": "appels", "metriques": {"memoire": metric(50, 60, 2)}},
+    ]
+    results = work / "resultats.json"
+    original = json.dumps(rows).encode()
+    results.write_bytes(original)
+    run(ROOT / "banc/lancer.sh", "--sortie", work, "--rapport-seul", "--corpus", work / "absent")
+    assert results.read_bytes() == original
+    table = [line.split("|")[-2].strip() for line in (work / "resultats.md").read_text().splitlines()
+             if line.startswith("| py-")]
+    assert table == ["temps CPU +9,5 % ; appels d’E/S ×10,52 ; requêtes réseau de 0 à 3,000",
+                     "aucun", "pic mémoire +20,0 %"], table
+
+
 def status_tests(work, results):
     rules = work / "regles"
     folder = rules / "typescript"
@@ -244,6 +269,7 @@ if __name__ == "__main__":
     scratch.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=scratch, prefix="tests-") as temp:
         work = Path(temp)
+        test_report_only(work)
         test_suite(work)
         cli_tests(work)
         test_transfers(work)

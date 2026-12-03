@@ -2,7 +2,7 @@
 id: py-requetes-http-unitaires
 langage: python
 ressource: reseau
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://rweb.greenit.fr/fr/fiches/RWEB_0021-limiter-le-nombre-d-appels-aux-api-http
   - https://docs.python.org/3.14/library/urllib.request.html#urllib.request.urlopen

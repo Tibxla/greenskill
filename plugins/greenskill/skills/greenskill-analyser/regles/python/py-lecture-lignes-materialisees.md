@@ -2,7 +2,7 @@
 id: py-lecture-lignes-materialisees
 langage: python
 ressource: memoire
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://docs.python.org/3.14/library/io.html#io.IOBase.readlines
 ---

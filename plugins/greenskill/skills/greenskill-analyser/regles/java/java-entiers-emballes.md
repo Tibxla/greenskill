@@ -2,7 +2,7 @@
 id: java-entiers-emballes
 langage: java
 ressource: memoire
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.1.7
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html

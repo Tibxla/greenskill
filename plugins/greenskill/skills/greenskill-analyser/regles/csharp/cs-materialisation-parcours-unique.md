@@ -2,7 +2,7 @@
 id: cs-materialisation-parcours-unique
 langage: csharp
 ressource: memoire
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://learn.microsoft.com/en-us/dotnet/standard/linq/intermediate-materialization
 ---

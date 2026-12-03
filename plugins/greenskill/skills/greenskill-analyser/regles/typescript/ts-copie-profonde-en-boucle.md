@@ -2,7 +2,7 @@
 id: ts-copie-profonde-en-boucle
 langage: typescript
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://tc39.es/ecma262/multipage/structured-data.html#sec-json.stringify
   - https://tc39.es/ecma262/multipage/structured-data.html#sec-json.parse

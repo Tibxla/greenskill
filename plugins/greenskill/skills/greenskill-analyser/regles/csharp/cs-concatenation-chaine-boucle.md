@@ -2,7 +2,7 @@
 id: cs-concatenation-chaine-boucle
 langage: csharp
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://learn.microsoft.com/en-us/dotnet/standard/base-types/stringbuilder
   - https://github.com/green-code-initiative/creedengo-rules-specifications/tree/main/src/main/rules/GCI75

@@ -2,7 +2,7 @@
 id: ts-liste-rendue-en-entier
 langage: typescript
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://github.com/cnumr/best-practices/blob/main/src/content/fiches/fr/RWEB_0057-reduire-les-acces-au-dom-via-javascript.mdx
   - https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.map

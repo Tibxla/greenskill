@@ -2,7 +2,7 @@
 id: cs-requete-http-par-element
 langage: csharp
 ressource: reseau
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/
   - https://rweb.greenit.fr/fr/fiches/RWEB_0025-favoriser-le-request-collapsing

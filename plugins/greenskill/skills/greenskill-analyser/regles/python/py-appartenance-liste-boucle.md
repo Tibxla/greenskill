@@ -2,7 +2,7 @@
 id: py-appartenance-liste-boucle
 langage: python
 ressource: cpu
-statut: non-prouvée
+statut: prouvée
 sources:
   - https://docs.python.org/3.14/library/stdtypes.html#set-types-set-frozenset
 ---
