@@ -43,6 +43,12 @@ def layouts(area):
 
 Tous les arguments doivent être hachables. Une liste passée en argument
 provoquerait une erreur dès la recherche dans le cache.
+Deux appels dont les clés de cache sont égales doivent aussi produire des
+résultats interchangeables. Ainsi, `Decimal('1.0')` et `Decimal('1.00')`
+sont égaux, mais `format(x, 'f')` renvoie respectivement `'1.0'` et `'1.00'`.
+Avec `@cache`, le second appel réutiliserait `'1.0'`. Si le résultat dépend
+de la représentation, l’inclure dans la clé ou conserver le calcul initial.
+
 Écarter les appels qui lisent l’heure, consultent des données changeantes ou
 produisent un effet attendu à chaque passage. Renvoyer le même objet mutable à
 plusieurs appelants peut aussi changer le résultat. Des clés presque toujours

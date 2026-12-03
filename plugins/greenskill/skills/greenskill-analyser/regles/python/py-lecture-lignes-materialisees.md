@@ -40,5 +40,13 @@ with path.open("rb") as stream:
 
 Une opération qui trie toutes les lignes ou accède à des positions arbitraires
 peut avoir besoin d’une collection. Si le traitement modifie le fichier source,
-le parcours progressif risque de lire ces modifications. Une seule ligne géante
-peut encore dominer le pic mémoire même avec une lecture ligne par ligne.
+le parcours progressif risque de lire ces modifications.
+
+Avec `readlines()`, une erreur de lecture ou de décodage empêche tout traitement.
+En lecture progressive, un octet UTF-8 invalide en fin de fichier peut être
+détecté après l’enregistrement des premières lignes. Si l’import doit être
+publié en entier, conserver la lecture préalable, sauf si une transaction
+rend tous les effets visibles ensemble et les annule en cas d’erreur.
+
+Une seule ligne géante peut encore dominer le pic mémoire même avec une
+lecture ligne par ligne.

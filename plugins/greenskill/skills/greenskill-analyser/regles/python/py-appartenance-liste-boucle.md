@@ -23,8 +23,10 @@ moyenne. Sa construction consomme du CPU et de la mémoire une seule fois.
 
 ## Corriger
 
-Construire l’ensemble avant de parcourir les événements. La boucle continue à
-parcourir les événements dans leur ordre d’origine, doublons compris.
+Si tous les consommateurs de `allowed` s’en servent uniquement pour tester
+l’appartenance, construire l’ensemble avant de parcourir les événements.
+La boucle parcourt toujours les événements dans leur ordre d’origine,
+doublons compris.
 
 ```python
 # Avant
@@ -40,5 +42,9 @@ matches = sum(event in allowed for event in events)
 
 Une liste de deux éléments ou une seule recherche amortit rarement l’index.
 Les clés doivent être hachables et conserver une égalité et un hachage cohérents.
-Si un autre appel lit la liste par position ou la modifie entre deux recherches,
-garder la liste et vérifier le coût et la mise à jour d’un éventuel index.
+Avec `allowed = [7, 3, 7]`, `len(allowed)` vaut trois et un export par
+itération écrit les trois entrées dans l’ordre. L’ensemble ne contient que
+deux clés. Si la liste a d’autres usages, la conserver et créer
+un index distinct avec `allowed_set = set(allowed)` pour les recherches.
+Si la liste change, utiliser cet index seulement s’il reflète chaque modification
+avant la recherche suivante.
