@@ -12,3 +12,4 @@ Une ligne par événement, horodatée en heure de Paris : lot lancé, fusionné 
 | 3/12 17:54 | Tibxla | Consigne : une PR `greenskill/*` de cockpit-namib qui attend plus de 30 min avec des tests verts est fusionnée par cette session | Notée, à reporter aussi dans le journal de cockpit-namib |
 | 3/12 17:56 | Claude → Codex Sol | Lancement du lot 7 (trois SKILL.md) en avance, sans attendre les catalogues : chemins et interface fixés par le contrat | En cours |
 | 3/12 18:04 | Claude | PR #1 fusionnée : lot 7, trois SKILL.md (68, 81 et 92 lignes), après revue adverse Codex (3 constats corrigés ; 2 écartés : catalogue et banc viennent d'autres lots, `/greenskill-analyser` court documenté) | C2 attendu OK |
+| 3/12 18:04 | Claude → Codex Sol | Lancement du lot 8 (rédaction des evals) dès la fusion des skills ; lancement des evals par Claude après la preuve | En cours |
