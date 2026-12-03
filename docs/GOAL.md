@@ -1,5 +1,13 @@
 # Plan de la nuit : GreenSkill
 
+## Commande de lancement
+
+Dans une session Claude Code en mode auto (`claude --permission-mode auto`), ouverte à la racine du dépôt :
+
+```
+/goal Tu es l'orchestrateur GreenSkill. Lis AGENTS.md, docs/GOAL.md, JOURNAL.md et les issues ouvertes, puis exécute les lots de docs/GOAL.md : délégation à Codex (sous-agent codex:codex-rescue, toujours --wait), lots indépendants en parallèle, revue adverse Codex, fusion par PR. Après chaque fusion : une ligne dans JOURNAL.md, un push, puis lance ./scripts/verifier-goal.sh et affiche sa sortie complète. Le but est atteint quand cette sortie, affichée en entier dans ta réponse, se termine par « GOAL ATTEINT ». Il est aussi atteint si `TZ=Europe/Paris date`, affiché dans ta réponse, montre 07:00 passées le 4 décembre, que main est poussé et que JOURNAL.md liste les critères encore KO avec leur raison. Ne modifie jamais scripts/verifier-goal.sh. N'attends jamais l'autre session sans rien faire : avance sur un autre lot.
+```
+
 Ce fichier détaille ce que la commande `/goal` résume. L'orchestrateur le relit à chaque reprise, avec `JOURNAL.md` et les issues ouvertes. La condition de fin est la sortie de `./scripts/verifier-goal.sh`, dont les critères C1 à C11 sont décrits dans le script. **Aucun agent ne modifie ce script.**
 
 ## Ce qu'on veut gagner
