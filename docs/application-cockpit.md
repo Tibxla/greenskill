@@ -4,6 +4,8 @@ Trois PR ont été fusionnées dans Cockpit Namib, le code cible du sujet nation
 Elles portent sur deux gains mesurés. Lors d’une mise à jour qui modifie le manifeste
 Vite, le précache passe de **7 à 3 requêtes**. Sur une heure simulée au QG,
 le temps CPU moyen passe de **1 151,5 à 409,0 ms** pour les mêmes états affichés.
+Une nouvelle analyse au commit `198f26f` repère un autre décodage évitable dans
+les journaux du QG. Son gain sur ce commit reste à mesurer.
 
 Deux corrections ont été abandonnées. Réutiliser un journal déjà décodé pouvait
 effacer l’accusé de réception d’un autre onglet. Espacer les requêtes météo pouvait
@@ -136,10 +138,35 @@ Le banc d’essai mesure des ressources. L’énergie est seulement estimée sel
 méthode du projet. Ces essais ne quantifient pas l’autonomie gagnée sur batterie.
 [ADR 0002 sur l’énergie estimée](adr/0002-energie-estimee.md)
 
-Sur ce code cible, la seule règle du catalogue ayant donné un constat a conduit
+Sur le tag initial du code cible, la seule règle du catalogue ayant donné un constat a conduit
 à préciser quand conserver une relecture. Les gains intégrés viennent des pistes
 hors catalogue repérées par le skill et mesurées sur le précache et la veille du QG.
 
 ## Cas limites connus
 
 Une dernière revue adverse en lecture seule du précache incrémental, faite après la fusion des PR nº 13 et nº 18, a reproduit en mémoire trois cas limites : une ancienne variante `Vary` qui resterait servie après réparation, un pointeur de publication perdu avant l’activation, et un accueil en cache marqué `Content-Disposition: attachment`. GitHub Pages ne sert ni ces en-têtes ni de cache amputé d’une seule entrée, donc le risque pratique est faible. Ces cas ne sont pas corrigés cette nuit : quatre tours de revue sur le même fichier faisaient chacun apparaître de nouveaux cas, et une nouvelle correction sans test navigateur dédié risquait d’en ajouter. Ils sont consignés dans l’[issue nº 20](https://github.com/Tibxla/cockpit-namib/issues/20) du code cible, avec un test de régression à écrire pour chacun.
+
+## Nouvelle analyse du HEAD (198f26f)
+
+Le plugin 1.0.0 installé depuis GitHub a relu les sources TypeScript de l’interface et du domaine, le service worker et le précache, avec la commande qualifiée. Les verdicts ci-dessous viennent de la lecture du commit analysé. Les gains mesurés plus haut appartiennent aux variantes déjà évaluées. [Code examiné](https://github.com/Tibxla/cockpit-namib/tree/198f26f22ffa1ed10a2110bff904522f1a7efec0) · [Protocole de lecture seule](preuves/code-inconnu.md)
+
+### Constats du catalogue
+
+| Règle et emplacement | Verdict | Vérification |
+|---|---|---|
+| `ts-json-parse-repete`, `src/domaine/teleassistance/liaison.ts:40` | Vrai positif | Toutes les 5 s, `src/ui/qg.ts:39` et `:53` font relire les deux clés du journal. Un texte présent et inchangé est décodé et validé de nouveau. On peut réutiliser les lignes validées par rôle après chaque lecture réussie du même texte. |
+
+`liaison.ts:46` recompose le journal, `:54` copie les entrées avant ajout et `:95` renvoie une copie profonde au lecteur public. Le cache proposé doit rester privé, distinguer absence et erreur de lecture et conserver les relectures de `save` aux lignes 53 et 64. Ces précautions répondent au défaut qui avait fait abandonner la première correction du journal. La PR nº 19 applique déjà la comparaison des textes à une autre clé, celle du début de veille dans `src/ui/veille.ts:39`. [Mesure de la liaison](../mesures/json-liaison/README.md) · [PR nº 19](https://github.com/Tibxla/cockpit-namib/pull/19)
+
+### Pistes hors catalogue
+
+| Piste et emplacement | Verdict | Vérification |
+|---|---|---|
+| Sauvegarde de la vigilance, `src/ui/veille.ts:118`, `:173`, `:174` | Discutable | Chaque évaluation écrit la sauvegarde, même sans mouvement, puis la réécrit si aucune sollicitation n’est active. Les centaines de Ko évoquées supposent un accéléromètre actif et des échantillons rapprochés sur les cinq minutes de chacune des 20 évaluations conservées. Après un contact ou une annulation, `src/domaine/teleassistance/vigilance.ts:79` à `:83` recalcule la criticité sur une partie de ces intervalles. Réduire les intervalles persistés doit préserver cette décision après rechargement. |
+| Suspension du minuteur du QG, `src/ui/qg.ts:53` | Faux positif pour la suspension proposée | La copie et les tris toutes les 5 s sont réels (`liaison.ts:95` et `:124`, `src/ui/logique.ts:135` et `:145`). Un silence de plus de quinze minutes peut commencer et finir pendant la suspension. La revue de la PR nº 19 a déjà établi ce changement observable. [Mesure du minuteur](../mesures/minuteur-qg/README.md) |
+| Conseil de départ et signature météo, `src/ui/ecrans/cockpit.ts:134` et `:173` | Discutable | Le dessin recalcule le conseil et sérialise la météo. `src/domaine/cockpit/depart.ts:26` à `:31` réévalue les alertes pour chaque heure future admissible si le bulletin est frais. Un cache à la minute peut franchir un seuil de péremption météo ou physiologique entre deux dessins de la même minute. |
+| Formateurs de nombres et d’heures, `src/ui/format.ts:16` et `:26` | Vrai positif | Chaque appel construit un formateur pour les mêmes options, y compris au rendu d’un ordre au QG. La réutilisation par nombre de décimales ou par fuseau effectif garde le format français et permet de tenir compte d’un changement de fuseau du téléphone. |
+| Écriture du registre d’alertes, `src/ui/mission.ts:89` | Vrai positif | Chaque relevé appelle `evaluer` puis sérialise le registre et avertit les abonnés, même pour deux registres vides successifs. Une écriture évitable suppose un contenu persistant déjà identique. Un échec de sauvegarde doit laisser possible la tentative suivante. |
+| Barres et comptes à rebours, `src/ui/main.ts:173` et `:196` | Discutable | Le minuteur demande un passage par seconde même page masquée. `texte` compare le contenu, mais les propriétés `hidden` sont aussi affectées. L’enjeu paraît faible et le retour à l’écran doit montrer le temps restant exact. |
+
+Le rapport écarte à juste titre les téléchargements de fichiers statiques manquants. `public/cache.js:67` à `:91` réutilise les réponses vérifiées, puis `:94` à `:109` distingue la réparation simple de la publication d’un cache complet. Ce sont les travaux des PR nº 13 et nº 18. La météo continue de partager la requête en vol et d’alimenter les alertes en arrière-plan (`src/ui/mission.ts:59` et `:119`). Les motifs de l’abandon de la relance espacée restent applicables. [PR nº 13](https://github.com/Tibxla/cockpit-namib/pull/13) · [PR nº 18](https://github.com/Tibxla/cockpit-namib/pull/18) · [Essai de relance météo](../mesures/relance-meteo/README.md)

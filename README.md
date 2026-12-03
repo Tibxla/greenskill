@@ -23,7 +23,7 @@ Pour installer **et tester le diagnostic en une commande**, lancer cette ligne d
 
 ```sh
 claude plugin install greenskill --marketplace Tibxla/greenskill -y && \
-  claude -p '/greenskill-analyser corpus/python/py-appartenance-liste-boucle/avant.py' \
+  claude -p '/greenskill:greenskill-analyser corpus/python/py-appartenance-liste-boucle/avant.py' \
     --add-dir "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/plugins/cache/greenskill/greenskill/*/skills/greenskill-analyser/regles/python
 ```
 
@@ -35,9 +35,11 @@ Pour exécuter le banc d’essai, prévoir Linux 5.3 ou ultérieur et Python 3.9
 
 Dans Claude Code, « réduis la consommation de … » enchaîne l’analyse, la correction et la mesure. Remplacer les points de suspension par un fichier ou une fonction.
 
-- `/greenskill-analyser` classe les constats par impact estimé et laisse les fichiers intacts.
+- `/greenskill:greenskill-analyser` classe les constats par impact estimé et laisse les fichiers intacts.
 - `/greenskill-corriger` traite les constats admissibles un par un et vérifie les tests avant et après chaque correction.
 - `/greenskill-mesurer` compare deux versions sur la même entrée et indique si la baisse dépasse la dispersion.
+
+Le nom qualifié sélectionne l’analyseur du plugin même si le projet fournit un skill homonyme, alors que la forme courte `/greenskill-analyser` convient en l’absence de ce conflit.
 
 Exemple de constat sur le fichier Python de la commande de test.
 
@@ -70,6 +72,8 @@ Après chauffe, le banc a recueilli **7 échantillons par métrique et par versi
 **Un gain peut avoir un coût.** En C#, parcourir une séquence sans la matérialiser réduit le pic mémoire de 85,031 %, mais augmente le temps CPU de 63,8 %. Le détail ci-dessous signale les hausses secondaires supérieures à la fois à 5 % de leur moyenne initiale et à leur propre écart type.
 
 [Application au code cible](docs/application-cockpit.md) · [Preuves des évaluations et du test d’installation vierge](docs/preuves/)
+
+Sur trois dépôts d’autres équipes, la relecture a confirmé un constat du catalogue et classé les trois autres comme discutables, soit 0 % de faux positifs stricts (0/4). Hors catalogue, une piste sur quinze est un faux positif (6,7 %). [Vérification sur du code inconnu](docs/preuves/code-inconnu.md)
 
 <details>
 <summary>Détail des 33 règles, avec moyennes avant et après, gain et compromis</summary>
