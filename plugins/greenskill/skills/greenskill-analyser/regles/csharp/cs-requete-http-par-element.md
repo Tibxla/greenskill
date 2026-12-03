@@ -5,7 +5,7 @@ ressource: reseau
 statut: non-prouvée
 sources:
   - https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/
-  - https://rweb.greenit.fr/fr/fiches/RWEB_0021-limiter-le-nombre-d-appels-aux-api-http
+  - https://rweb.greenit.fr/fr/fiches/RWEB_0025-favoriser-le-request-collapsing
 ---
 
 # Une requête HTTP par élément d’une collection

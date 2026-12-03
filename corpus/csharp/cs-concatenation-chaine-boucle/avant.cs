@@ -2,7 +2,7 @@
 
 const int reportCount = 100_000;
 string[] fields = ["gare,", "ligne,", "zone,", "arrêt,"];
-long checksum = 0;
+ulong checksum = 14695981039346656037UL;
 for (int report = 0; report < reportCount; report++)
 {
     string row = "";
@@ -13,7 +13,7 @@ for (int report = 0; report < reportCount; report++)
 
     foreach (char character in row)
     {
-        checksum += character;
+        checksum = unchecked((checksum ^ character) * 1099511628211UL);
     }
 }
 Console.WriteLine(checksum);

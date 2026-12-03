@@ -14,7 +14,9 @@ sources:
 
 Repérer un accumulateur de type `string` initialisé avant une boucle.
 À chaque tour, `+=` ou `texte = texte + fragment` reprend tout le texte précédent.
-Suivre ses usages pour vérifier que seul le résultat final est transmis au consommateur.
+Suivre les usages de l’accumulateur pour vérifier que seul le résultat final est transmis au consommateur.
+Vérifier que le fragment a le type statique `string` avant de remplacer directement
+la concaténation par `Append(fragment)`.
 
 ## Pourquoi ça coûte
 
@@ -41,6 +43,11 @@ Effectuer la conversion finale une fois. Reprendre le préfixe initial s’il es
 et conserver les séparateurs, la culture de formatage et l’ordre des fragments.
 
 ## Quand ne pas corriger
+
+Pour un fragment d’un autre type, vérifier que l’opérateur `+` et la surcharge
+d’`Append` sélectionnés produisent le même texte. Par exemple, avec
+`char[] fragment = ['a', 'b']`, `texte += fragment` ajoute `System.Char[]`.
+L’appel à `Append(fragment)` ajoute les deux caractères `ab`.
 
 Une expression isolée comme `first + "/" + last` a un nombre fixe d’opérandes.
 Quelqu’un qui mémorise chaque préfixe a besoin de chaînes distinctes. Dans ce cas,

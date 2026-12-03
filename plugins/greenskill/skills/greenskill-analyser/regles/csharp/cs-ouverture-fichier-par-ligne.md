@@ -50,3 +50,7 @@ Le test sur `Count` préserve ce comportement sans parcourir la liste.
 Si un lecteur doit voir chaque ligne immédiatement, le tampon change le délai de visibilité.
 La fermeture entre les lignes peut aussi servir à la rotation du journal ou au partage
 avec un autre rédacteur. Vérifier ces contraintes avant de prolonger l’ouverture.
+
+Conserver l’écriture par ligne si la reprise après erreur exige de retrouver
+toutes les lignes précédant l’échec. Un substitut UTF-16 isolé peut faire échouer
+l’encodage du tampon à la fermeture alors qu’il contient encore des lignes valides.
