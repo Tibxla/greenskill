@@ -40,6 +40,18 @@ for (const index of indices) show(values[index])
 ## Quand ne pas corriger
 
 Deux lectures du stockage séparées par une modification donnent deux instantanés.
+
+Dans un cycle lire-modifier-écrire, conserver la relecture effectuée juste avant
+l’écriture si plusieurs onglets, processus ou fils d’exécution partagent le
+stockage (`localStorage`, IndexedDB ou fichier). Cette relecture contrôle la
+fraîcheur de la valeur à modifier et peut aussi déterminer si l’écriture a lieu.
+Réutiliser un décodage suppose d’avoir relu la valeur brute avec succès et
+vérifié qu’elle est identique.
+
+Dans Cockpit Namib (`liaison.ts`), la revue a écarté le constat pour cette
+raison. En supprimant la relecture dans `save`, une émission pouvait écraser
+un accusé qu’un autre onglet venait d’enregistrer.
+
 Si les consommateurs modifient l’objet, leur donner le même exemplaire change
 leur comportement. Vérifier aussi les effets d’un éventuel `reviver` et le
 moment où une entrée invalide déclenche une erreur, notamment pour une liste vide.
