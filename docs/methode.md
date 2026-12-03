@@ -70,7 +70,8 @@ Une règle commence au statut `non-prouvée`. Pour devenir `prouvée`, elle doit
 avoir été mesurée sur un moteur de la version prévue, avec au moins cinq répétitions
 par version, un gain strictement positif et une baisse des moyennes supérieure à σ.
 Une moyenne avant nulle laisse le gain relatif indéfini. Le rapport conserve les valeurs absolues.
-La campagne publiée comprend sept répétitions par version. [Résultats détaillés](resultats.md)
+La campagne publiée compte sept échantillons par métrique et par version après chauffe.
+Chaque échantillon d’E/S combine les comptages de deux passages sous `strace`. [Résultats détaillés](resultats.md)
 
 La colonne « Compromis » signale toute hausse d’une métrique secondaire qui
 dépasse à la fois 5 % de sa moyenne avant correction et son propre σ.

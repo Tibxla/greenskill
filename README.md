@@ -6,24 +6,28 @@ Projet du défi GreenSkill de la Nuit de l’Info 2026, proposé par l’IUT de 
 
 ## Installation
 
-Avec Claude Code, installer le plugin depuis un terminal en une commande non interactive.
+Avec Claude Code 2.1.292 ou ultérieur, installer le plugin depuis un terminal en une commande non interactive.
 
 ```sh
 claude plugin install greenskill --marketplace Tibxla/greenskill -y
 ```
 
-On peut aussi ajouter le marketplace puis installer le plugin par son nom qualifié.
+Avec une version antérieure qui prend en charge les plugins, ajouter le marketplace puis installer le plugin par son nom qualifié.
 
 ```sh
 claude plugin marketplace add Tibxla/greenskill
 claude plugin install greenskill@greenskill
 ```
 
-Pour installer **et tester le diagnostic en une commande**, lancer cette ligne depuis la racine du dépôt avec Claude Code authentifié.
+Pour installer **et tester le diagnostic en une commande**, lancer cette ligne depuis la racine du dépôt avec Claude Code 2.1.292 ou ultérieur, une fois authentifié.
 
 ```sh
-claude plugin install greenskill --marketplace Tibxla/greenskill -y && claude -p 'Utilise le skill greenskill:greenskill-analyser sur corpus/python/py-appartenance-liste-boucle/avant.py et affiche les constats.'
+claude plugin install greenskill --marketplace Tibxla/greenskill -y && \
+  claude -p '/greenskill-analyser corpus/python/py-appartenance-liste-boucle/avant.py' \
+    --add-dir "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/plugins/cache/greenskill/greenskill/*/skills/greenskill-analyser/regles/python
 ```
+
+Le premier geste attendu du skill est de lire les fiches du catalogue installé, dans `regles/python/`. L’option `--add-dir` donne à la session non interactive accès à ce dossier. Le diagnostic doit ensuite signaler la règle `py-appartenance-liste-boucle`, de statut `prouvée`, à la ligne 5 de `avant.py`, sur le test `category in allowed`.
 
 Pour exécuter le banc d’essai, prévoir Linux 5.3 ou ultérieur et Python 3.9 ou ultérieur. Selon le cas mesuré, le corpus cible CPython 3.14, Node 24, Java 25 ou le SDK .NET 10. Les E/S nécessitent `strace` et la permission de tracer les processus. Le banc ouvre un serveur sur la boucle locale.
 
@@ -52,7 +56,7 @@ python3 plugins/greenskill/skills/greenskill-mesurer/scripts/mesurer.py \
 
 ## Résultats
 
-Le banc a exécuté chaque version **7 fois après chauffe**, sur une même machine Linux, sans autre campagne de mesure simultanée. Le tableau donne les gains extrêmes sur la ressource principale des **règles prouvées**, pour chaque moteur testé. [Rapport du banc](docs/resultats.md) · [Données JSON](banc/resultats.json) · [Journal de la campagne](JOURNAL.md)
+Après chauffe, le banc a recueilli **7 échantillons par métrique et par version**. Chaque version a été exécutée 21 fois pour ces mesures, avec 7 passages ordinaires et 14 passages sous `strace`, sur la même machine Linux, sans autre campagne de mesure simultanée. Le tableau donne les gains extrêmes sur la ressource principale des **règles prouvées**, pour chaque moteur testé. [Rapport du banc](docs/resultats.md) · [Données JSON](banc/resultats.json) · [Journal de la campagne](JOURNAL.md)
 
 | Langage et moteur | Règles | Prouvées | Plage de gains prouvés |
 |---|---:|---:|---:|
